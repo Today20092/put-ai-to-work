@@ -3,7 +3,7 @@
 Two Excalidraw files. Don't put names or private information in them: the room sees the live board, and people read this repo.
 
 - `plan.excalidraw`: the plan. Open decisions, the timed morning, what people learn, next courses and what was cut. Not for the room.
-- `live-board.excalidraw`: what the room sees. A map, 19 stops, a wall for questions and a wall for website links. The lesson is locked. The notes on the walls and the jobs in "Which one would you use?" can move.
+- `live-board.excalidraw`: what the room sees. A map, 21 stops, a wall for questions and a wall for website links. The lesson is locked. The notes on the walls and the jobs in "Which one would you use?" can move.
 
 ## On the day
 

@@ -6,8 +6,9 @@ Ask your agent to install any of these: "Install this for me, and tell me what e
 
 | Tool | What it's for | Get it |
 | --- | --- | --- |
+| Artificial Analysis | Compares the AI models: how smart, how fast, what the work costs | [artificialanalysis.ai](https://artificialanalysis.ai/leaderboards/models) |
 | T3 Code | The app where you talk to your agent | [t3.codes/download](https://t3.codes/download) |
-| ChatGPT or Claude | The AI itself. A paid plan is about $20 a month | [ChatGPT](https://chatgpt.com/pricing), [Claude](https://claude.com/pricing) |
+| ChatGPT, Claude or Google AI | The AI itself. All three are good, and you need only one. A paid plan is about $20 a month | [ChatGPT](https://chatgpt.com/pricing), [Claude](https://claude.com/pricing), [Google AI](https://one.google.com/about/google-ai-plans/) |
 | Cloudflare | Puts your website online | [Sign up](https://dash.cloudflare.com/sign-up) |
 
 ## Make things

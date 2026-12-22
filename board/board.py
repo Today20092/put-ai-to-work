@@ -51,7 +51,7 @@ def note(x,y,w,h,fill,s,size,wrap):
     add(id=nid,type="rectangle",x=x,y=y,width=w,height=h,backgroundColor=fill,strokeColor=NAVY,fillStyle="solid",strokeWidth=1,roughness=0,roundness={"type":3},boundElements=[{"id":nid+"t","type":"text"}])
     add(id=nid+"t",type="text",x=x+10,y=y+(h-th)/2,width=w-20,height=th,text="\n".join(lines),originalText=s,fontSize=size,fontFamily=5,strokeColor=NAVY,textAlign="center",verticalAlign="middle",containerId=nid)
 S=[("story","10:00",3,"show","I filmed. AI did the rest."),("made","10:03",3,"show","I made these by talking"),("which","10:06",10,"explain","Chat, agent or bot?"),("sort","10:16",5,"do","Which one would you use?"),("five","10:21",10,"explain","Five questions"),("card","10:31",9,"do","Your job card")],\
-[("wake","10:40",15,"do","Wake up your agent"),("project","10:55",7,"explain","Projects and threads"),("look","11:02",16,"do","Look, then make"),("wrong","11:18",5,"explain","When it goes wrong")],\
+[("wake","10:40",15,"do","Wake up your agent"),("models","10:55",4,"explain","Which AI is best?"),("project","10:59",7,"explain","Projects and threads"),("look","11:06",12,"do","Look, then make"),("wrong","11:18",5,"explain","When it goes wrong")],\
 [("web","11:23",8,"explain","How a website reaches you"),("plan","11:31",9,"do","Plan your website"),("build","11:40",25,"do","Build it"),("online","12:05",25,"do","Put it online"),("save","12:30",5,"show","Never lose your work"),("dhuhr","12:35",20,"break","Dhuhr and snacks")],\
 [("jobs","12:55",10,"show","Same thinking, other jobs"),("skill","1:05",6,"do","Save it as a skill"),("path","1:11",4,"explain","Pick your path"),("future","1:15",5,"explain","Where this is going")]
 BLOCK=["Think","Your agent","Your website","What's next"]
@@ -115,6 +115,15 @@ text(x,y+800,1200,"Swap with a neighbour. Is anything missing?",SMALL,GREY)
 def steps(x,y,items,w,ink,size=MID):
     for k,(h,b) in enumerate(items): assert text(x+k*w,y,w-50,h,60,ink)<=y+88,f"heading too long: {h}"; text(x+k*w,y+88,w-50,b,36)
 x,y=stop("wake"); steps(x,y+290,[("1. Open","T3 Code"),("2. Check","Your AI is signed in"),("3. Say salam","In a new thread")],480,KIND["do"][1]); say(x,y+540,W,"Salam! Tell me what you can do on my computer.",52)
+# Artificial Analysis, read 2026-12-22, each model at its High setting. Read them again before the day.
+MODELS=[("Claude Opus 5.6",61.2,346/60,2.20),("Gemini 4 Neon",56.8,816/60,4.39),("GPT-6.3 Astra",57.6,314/60,2.39)]
+x,y=stop("models")
+for k,(h,sub,i,fmt) in enumerate((("Smart","Higher is better",1,"{:.0f}"),("Time for a task","Shorter is better",2,"{:.0f} min"),("Cost of a task","Lower is better",3,"${:.2f}"))):
+    px=x+k*490; text(px,y+262,440,h,50,KIND["explain"][1]); text(px,y+328,440,sub,30,GREY); top=max(m[i] for m in MODELS)
+    for j,m in enumerate(MODELS):
+        by=y+395+j*110; text(px,by,440,m[0],SMALL); w=300*m[i]/top; box(px,by+46,w,34,KIND["explain"][1],r=False); text(px+w+14,by+43,130,fmt.format(m[i]),SMALL)
+text(x,y+742,1240,"It changes every few months. All three are good. A task that costs more also uses up your plan faster.",36)
+text(x,y+846,1200,"Source: artificialanalysis.ai, December 22, 2026. Each at its High setting.",26,GREY,link="https://artificialanalysis.ai/leaderboards/models")
 x,y=stop("project")
 box(x,y+262,300,60,KIND["explain"][0]); box(x,y+300,700,370,KIND["explain"][0]); text(x+34,y+318,600,"Flyers",56,KIND["explain"][1])
 for k,s in enumerate(("Indoor flyer","Outdoor flyer","Stickers")): box(x+34,y+405+k*84,632,70,"#ffffff"); text(x+62,y+419+k*84,560,s,36)
@@ -150,7 +159,7 @@ z=say(x,y+475,W,"That worked. Save how we did it as a skill, so I can use it aga
 x,y=stop("path")
 for k,(h,b) in enumerate([("A. Everyday work","Email, posts, videos, flyers, running a group. No code."),("B. Websites","More pages, your own domain, forms."),("C. Software","Apps, accounts and tools that fix a problem you have.")]):
     text(x+k*490,y+290,450,h,50,KIND["explain"][1]); text(x+k*490,y+370,430,b,38)
-rule(x,y+640,W); text(x,y+668,1230,"Homework: do the job on your card.\nStuck? Ask me.",54,KIND["do"][1])
+rule(x,y+640,W); text(x,y+668,1230,"Homework: do the job on your card.\nStuck? One free call, within two weeks.",54,KIND["do"][1])
 x,y=stop("future"); steps(x,y+290,[("Your problem","Show it words, photos or video."),("New doors","Work, business, research, energy."),("For everyone","Benefit all people, not only a paycheck.")],490,KIND["explain"][1])
 text(x,y+590,W,"What problem will you solve?",80,KIND["do"][1]); text(x,y+735,1250,"Watch: school as a factory, and a better way to learn. Imam Tom Facchine, Yaqeen Institute.",SMALL,GREY,link="https://youtu.be/dmi04MiVuHU?t=1142")
 def wall(id,name,x,head,sub,cols,rows,label):
@@ -165,12 +174,12 @@ LIVE=len(els)
 # ==== backstage: never in the live file
 F=None; LOCK=False; X=12400; y=0; BW=4300
 text(X,y,3000,"Backstage: our plan",130); text(X,y+175,3600,"Only you and I see this side. Move, edit or delete anything.",44,GREY)
-y=340; text(X,y,2000,"Still to decide",76)
-for k,(h,b) in enumerate([("Opening clip","Play 30 seconds of the LUT video, or film a new one? I'd use the one you have. The story on stop 1 matters more than the clip."),("Help after the day","You'll help people with their job cards. Free or paid? How many weeks? People will ask."),("Harbor","An Our Jamaah account and an event, so people can prove they came?"),("The website","Put the new version live before any flyer goes out.")]):
+y=340; text(X,y,2000,"Before the day",76)
+for k,(h,b) in enumerate([("Opening clip","Play 30 seconds of the LUT video, or film a new one? I'd use the one you have. The story on stop 1 matters more than the clip."),("Help after the day","Decided: one free call each, up to 30 minutes, by February 13. If all 20 ask, that is 10 hours."),("Harbor","For fun, not a ticket. Show the attendance QR code at the end."),("Model numbers","Read Artificial Analysis again the week before. The numbers will have changed.")]):
     bx=X+k*1085; box(bx,y+130,1045,330,GOLD[0]); z=text(bx+36,y+152,980,h,52,GOLD[1]); z=text(bx+36,z+12,975,b,38); assert z<y+455,h
 y=960; text(X,y,2000,"The morning",76); text(X+860,y+30,3300,"Longer bar, more minutes. People do something at least every 16 minutes.",36,GREY)
 P={"story":("You film and talk. The rest happens without you.","30 seconds of the video, then walk the four boxes","Guess what you did by hand"),"made":("You had an idea. You talked. It got made.","The pamphlet, then the podcast tool","Guess which one took no code"),"which":("AI needs a computer to do real work.","The same request in chat and in an agent","Name one they've used"),"sort":("The job decides which one you need.","Drag the first job","Drag the rest, then add their own"),"five":("You don't learn every tool. You learn how to think.","Your Facebook helper, one question at a time","Say question 4 back to you"),"card":("A clear job gets clear work.","A weak request, then a good one","Fill the card. Swap."),
-"wake":("It's on your computer now.","Open T3 Code, say salam","Get an answer. Helpers walk."),"project":("Keep each kind of work in its own folder.","Your flyers project, then your one big folder","Make a project called Workshop"),"look":("Start with a job that can't break anything.","Look, then make an invitation","Do both. Change one thing."),"wrong":("Being wrong is normal. Checking is your job.","A true story of a mistake","Say “undo that”"),"web":("Files, a computer that's always on, an address.","A folder, then the same page online","Explain it to a neighbour"),"plan":("Let it interview you.","The five questions request","Answer, then read the plan"),
+"wake":("It's on your computer now.","Open T3 Code, say salam","Get an answer. Helpers walk."),"models":("The best one changes. The way you think doesn't.","Artificial Analysis, live","Say which matters most for their job"),"project":("Keep each kind of work in its own folder.","Your flyers project, then your one big folder","Make a project called Workshop"),"look":("Start with a job that can't break anything.","Look, then make an invitation","Do both. Change one thing."),"wrong":("Being wrong is normal. Checking is your job.","A true story of a mistake","Say “undo that”"),"web":("Files, a computer that's always on, an address.","A folder, then the same page online","Explain it to a neighbour"),"plan":("Let it interview you.","The five questions request","Answer, then read the plan"),
 "build":("AI has no taste. You do.","Nothing. Walk the room.","Build, then refine three times"),"save":("Every version is kept.","Your GitHub: old versions, then go back",""),"online":("Anyone in the world can open it.","Publish, open on a phone","Put the link on the wall"),"dhuhr":("","Set up the demos",""),
 "jobs":("The same five questions work for any job.","Facebook, video, flyer, phone","Spot the five questions"),"skill":("Explain it once. Use it again.","Your flyer skill","Save today's job as a skill"),"path":("Pick one. You don't need all three.","The three courses","Raise a hand for A, B or C. Take the card home."),"future":("People will value the problem you solve, not the code.","A photo in, an answer out. Then why you started this","Name one problem worth solving")}
 C=[0,170,560,1290,2340,3340]
@@ -197,6 +206,12 @@ for e in els:
     f=fr.get(e.get("frameId"))
     if f and e["type"]!="frame":
         assert e["x"]+e["width"]<=f["x"]+f["width"]+1 and e["y"]+e["height"]<=f["y"]+f["height"]-18,(f["name"],e.get("text"),e["y"]+e["height"]-f["y"])
+K=0.6  # drawn large above, saved smaller, so a stop looks normal at 100% zoom
+for e in els:
+    for k in ("x","y","width","height","fontSize"):
+        if k in e: e[k]=round(e[k]*K,2)
+    if "points" in e: e["points"]=[[round(a*K,2),round(b*K,2)] for a,b in e["points"]]
+    if e.get("strokeWidth",2)>1: e["strokeWidth"]=e.get("strokeWidth",2)-1
 for e in els:  # fields a saved Excalidraw file always has
     for k,v in dict(angle=0,opacity=100,groupIds=[],isDeleted=False,version=1,versionNonce=1,updated=1,link=None,boundElements=None,frameId=None,roundness=None,backgroundColor="transparent",fillStyle="solid",strokeStyle="solid",strokeWidth=2,strokeColor="#1e1e1e",roughness=0).items(): e.setdefault(k,v)
     e["seed"]=int(hashlib.md5(e["id"].encode()).hexdigest()[:7],16)
@@ -216,6 +231,7 @@ HOME={"story":("I film on my phone. The video moves to my computer by itself. Th
 "five":("You don't learn every tool. You learn how to think. These five questions work for any job.",""),
 "card":("A clear job gets clear work.","Copy the card, fill it in, and ask someone if anything is missing. Keep it: this is your homework."),
 "wake":("Open [T3 Code](https://t3.codes/download), check that your AI is signed in, and start a new thread. It works on your own computer.","Say this:"),
+"models":("All three are good, and the best one changes every few months. Each has things it does well. Compare how smart it is, how long a task takes and what the work costs. That cost isn't your bill, but a task that costs more uses up your plan faster. See today's numbers at [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models).","Look at your job card. What matters most: smart, fast or cheap?"),
 "project":("A **project** is a folder for one kind of work. A **thread** is one chat about one thing, and it remembers only that chat. A quick question needs no project. Some people make a folder for each kind of work. Others keep one big folder with every project inside.","Make a project called Workshop."),
 "look":("Start with a job that can't break anything.","Say both, one at a time. Then change one thing: the words, the colour or the size."),
 "wrong":("Being wrong is normal. Checking is your job. Press stop any time. Say what you see. Ask what happened. Say “undo that”. Always check before it **sends, deletes, pays or publishes**.",""),
@@ -226,7 +242,7 @@ HOME={"story":("I film on my phone. The video moves to my computer by itself. Th
 "online":("Now anyone in the world can open it.","Say this, then open the link on your phone:"),
 "jobs":("The same five questions work for other jobs. Help run a Facebook group: it asks before it removes a post. Edit a video: you film and talk, it edits. Design a flyer: see the [graphic-design skill](skills/graphic-design/SKILL.md). Work from your phone: Tailscale links it to your computer.","Pick one and fill a job card for it."),
 "skill":("A job card is what you say once. A **skill** is saved instructions your agent uses again. A **workflow** is skills in a row. You can download other people's skills. Read them first, then change them to fit you.","When a job goes well, say this:"),
-"path":("**A. Everyday work:** email, posts, videos, flyers, running a group. No code. **B. Websites:** more pages, your own domain, forms. **C. Software:** apps, accounts and tools that fix a problem you have.","Pick one. Then your homework: do the job on your card. If you get stuck, write down what happened and ask us for help."),
+"path":("**A. Everyday work:** email, posts, videos, flyers, running a group. No code. **B. Websites:** more pages, your own domain, forms. **C. Software:** apps, accounts and tools that fix a problem you have.","Pick one. Then your homework: do the job on your card. If you came to the workshop and get stuck, you have one free call with us, up to 30 minutes, by February 13, 2027."),
 "future":("You don't need to be a developer. You need a problem. Show the AI words, photos or video of it, and work on an answer together. People will value the problem you solve, not the code. Some jobs will change, and new doors are opening in work, business, research and energy. As Muslims, let's learn these tools and use them to benefit everyone. Watch: [the factory school, and the Islamic way of learning](https://youtu.be/dmi04MiVuHU?t=1142), Imam Tom Facchine, Yaqeen Institute.","Name one problem worth solving.")}
 CARD="I want:\nIt needs to know:\nIt needs these tools:\nAsk me before it:\nI'll check by:"
 md=["# The lessons","","<!-- Written by board/board.py. Change the words there. -->","","Copy the text in a block and paste it to your agent.",""]
@@ -237,6 +253,7 @@ for r_,b in enumerate(S):
         point,do=HOME[s[0]]; md+=[f"### {num[s[0]]}. {s[4]}","",point,""]
         if s[0]=="which": md+=["| | Chat | Agent | Bot |","| --- | --- | --- | --- |"]+["| "+" | ".join((l,*a))+" |" for l,a in WHICH]+[""]
         if s[0]=="five": md+=["| Ask yourself | Example: a helper for a Facebook group |","| --- | --- |"]+[f"| {k+1}. {q} | {a} |" for k,(q,a) in enumerate(FIVE)]+[""]
+        if s[0]=="models": md+=["| December 22, 2026, High setting | Smart (index) | Minutes for a task | Cost of a task |","| --- | --- | --- | --- |"]+[f"| {m[0]} | {m[1]:.0f} | {m[2]:.0f} | ${m[3]:.2f} |" for m in MODELS]+[""]
         if do: md+=[f"**Do it:** {do}",""]
         for p in SAID.get(s[0],[])+([CARD] if s[0]=="card" else []): md+=["```text",p,"```",""]
 Path("../lessons.md").write_text("\n".join(md).rstrip()+"\n",encoding="utf-8",newline="\n")
