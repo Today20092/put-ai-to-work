@@ -8,6 +8,7 @@ Ask your agent to install any of these: "Install this for me, and tell me what e
 | --- | --- | --- |
 | Artificial Analysis | Compares the AI models: how smart, how fast, what the work costs | [artificialanalysis.ai](https://artificialanalysis.ai/leaderboards/models) |
 | T3 Code | The app where you talk to your agent | [t3.codes/download](https://t3.codes/download) |
+| The microphone in T3 Code | Turns your voice into text on your own computer, so you talk instead of type. The first time, it downloads a small speech model. Read the text before you send it | Press the microphone, or Ctrl+Shift+D |
 | ChatGPT, Claude or Google AI | The AI itself. All three are good, and you need only one. A paid plan is about $20 a month | [ChatGPT](https://chatgpt.com/pricing), [Claude](https://claude.com/pricing), [Google AI](https://one.google.com/about/google-ai-plans/) |
 | Cloudflare | Puts your website online | [Sign up](https://dash.cloudflare.com/sign-up) |
 

@@ -18,7 +18,7 @@ A skill is a page of instructions your agent follows. Read one before you use it
 
 | Skill | What it does |
 | --- | --- |
-| [graphic-design](skills/graphic-design/SKILL.md) | Teaches your agent layout, size, space and colour, for flyers and slides |
+| [graphic-design](skills/graphic-design/SKILL.md) | Teaches your agent layout, size, space and color, for flyers and slides |
 | [reframe](skills/reframe/SKILL.md) | Teaches you the expert words for what you want to make, so you can ask better. Adapted from [pstack](https://github.com/backnotprop/pstack) |
 
 To add them, say this to your agent:
@@ -28,6 +28,8 @@ Read the skills in https://github.com/Today20092/put-ai-to-work and tell me what
 ```
 
 Or run `npx skills add Today20092/put-ai-to-work`.
+
+To get on the same page with your agent, try [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling). It makes the agent interview you before it starts.
 
 More skills to explore: [Today20092/skills](https://github.com/Today20092/skills), [pstack](https://github.com/backnotprop/pstack), [mattpocock/skills](https://github.com/mattpocock/skills), [ponytail](https://github.com/DietrichGebert/ponytail).
 
