@@ -9,7 +9,14 @@ Two Excalidraw files. Don't put names or private information in them: the room s
 
 ## The timer
 
-Open `timer.html` in Chrome or Edge. Press Start, Pause, Back or Next, or click any stop in the list. It shows if you are ahead or behind, and when the break will really start. It remembers its place if you close it.
+Open `timer.html` in Chrome or Edge. Press Start, Pause, Back or Next, or click any stop in the list. The morning is drawn like a calendar day:
+
+- The dark line is now. It moves down through the blocks.
+- The thin strip on the left is the plan. The wide blocks are your real morning.
+- When a stop runs long, the later blocks slide down. The striped part is time past the plan.
+- The top line says how many minutes you are ahead or behind, and when the break will start.
+
+On January 30 it uses the real clock. On any other day it counts as if you started at 10:00, so you can practice at any hour. It remembers its place for 8 hours.
 
 To put it on the board, drag the "Workshop timer" button from that page to your bookmarks bar, once. Then click the bookmark while the board is open.
 
@@ -21,7 +28,7 @@ To put it on the board, drag the "Workshop timer" button from that page to your 
 
 A slide clicker works too. Excalidraw has no keys for this in the free version, so they work only after you click the bookmark. Without it, use Back, Map and Next at the bottom of each stop. After you reload the page, click the bookmark again.
 
-"Notes" opens a small window with the question to ask, what to show and what people do. To keep it private, set Windows to extend the display (Windows key+P), share only the board, and keep the notes on your laptop.
+"Notes" opens a small window with the timeline, the question to ask, what to show and what people do. To keep it private, set Windows to extend the display (Windows key+P), share only the board, and keep the notes on your laptop.
 
 ## On the day
 
