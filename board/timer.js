@@ -1,14 +1,14 @@
 // The workshop timer. Runs on its own (timer.html) or on top of excalidraw.com (the bookmark in timer.html).
-// board.py puts the plan in STOPS: [{id,at,min,kind,title,show,they,ask}].
+// board.py puts the plan in STOPS: [{id,min,kind,title,col:[pale,ink],more:[[id,title]],show,they,ask}].
 (() => {
   if (window.__workshop) return window.__workshop.notes();
   const STOPS = __STOPS__;
-  const START = 10 * 60, DAY = "2027-01-30", PRAYER = 12 * 60 + 43 - START, KEY = "workshop-timer", PX = 8;
+  const START = 10 * 60, DAY = "2027-01-30", PRAYER = 12 * 60 + 43 - START, KEY = "workshop-timer-2", PX = 10;
   const PLAN = STOPS.map((s, i) => STOPS.slice(0, i).reduce((a, b) => a + b.min, 0));
   const TOTAL = STOPS.reduce((a, b) => a + b.min, 0), BREAK = STOPS.findIndex((s) => s.kind === "break");
   const onBoard = location.hostname === "excalidraw.com";
-  // log: what really happened, as [stop, from, to]. An open entry (to is null) means the timer runs.
-  const fresh = () => ({ i: 0, log: [], t0: null });
+  // i: the stop. m: its open side trip, or -1. log: what really happened, as [stop, from, to]. An open entry (to is null) means the timer runs.
+  const fresh = () => ({ i: 0, m: -1, log: [], t0: null });
   let st = fresh();
   try { const old = JSON.parse(localStorage.getItem(KEY)); if (old && old.log && STOPS[old.i] && Date.now() - (old.t0 || 0) < 8 * 36e5) st = old; } catch {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
@@ -16,13 +16,16 @@
   const spent = (i) => st.log.reduce((a, [n, from, to]) => a + (n === i ? (to ?? Date.now()) - from : 0), 0);
   const left = (i) => STOPS[i].min * 6e4 - spent(i);
   const mmss = (ms) => { const s = Math.ceil(Math.abs(ms) / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-  // Every time below is in minutes after 10:00. On the day that is the real clock. A practice run counts from its own start.
-  const zero = () => { const d = new Date(st.t0 || Date.now()), day = new Date(DAY + "T10:00"); return d.toDateString() === day.toDateString() && d.getHours() >= 9 ? +day : +d; };
-  const at = (ms) => (ms - zero()) / 6e4;
+  // Every time below is in minutes after 10:00. On the day that is the real clock. A practice run counts only while the timer runs.
+  const minute = () => {
+    const d = new Date(st.t0 || Date.now()), day = new Date(DAY + "T10:00");
+    if (d.toDateString() === day.toDateString() && d.getHours() >= 9) return (Date.now() - day) / 6e4;
+    return st.log.reduce((a, [, from, to]) => a + (to ?? Date.now()) - from, 0) / 6e4;
+  };
   const clock = (m) => { const t = Math.round(m) + START; return `${((Math.floor(t / 60) + 11) % 12) + 1}:${String(t % 60).padStart(2, "0")}`; };
   const rem = (i) => Math.max(0, left(i)) / 6e4;
   // When stop n begins if every stop from here takes its planned time.
-  const eta = (n) => { let t = at(Date.now()) + rem(st.i); for (let i = st.i + 1; i < n; i++) t += rem(i); return t; };
+  const eta = (n) => { let t = minute() + rem(st.i); for (let i = st.i + 1; i < n; i++) t += rem(i); return t; };
 
   // ---- the board
   let app;
@@ -32,8 +35,9 @@
   };
   const jump = () => {
     if (!onBoard) return;
+    const id = st.m < 0 ? STOPS[st.i].id : STOPS[st.i].more[st.m][0];
     app = findApp();
-    const frame = app && app.scene.getNonDeletedElements().find((e) => e.id === STOPS[st.i].id);
+    const frame = app && app.scene.getNonDeletedElements().find((e) => e.id === id);
     problem = !app ? "Can't reach the board. Use Next on the board." : !frame ? "This stop isn't on the board. Open live-board.excalidraw first." : "";
     if (!frame) return;
     try {
@@ -42,12 +46,25 @@
       else app.scrollToContent(frame, { fitToViewport: true, viewportZoomFactor: 0.95, animate: true, duration: 300 });
     } catch { problem = "Excalidraw changed. Use Next on the board."; }
   };
-  let problem = "";
+  let problem = "", seen = "", taken = "";
+  // The buttons on the board move the view too. When the view rests on another stop, the timer follows.
+  const follow = () => {
+    app = app || findApp(); if (!app) return;
+    const { scrollX, scrollY, width, height, zoom: { value: z } } = app.state, pos = [scrollX, scrollY, z].join();
+    if (pos !== seen) return void (seen = pos); if (pos === taken) return; taken = pos;
+    const x = width / 2 / z - scrollX, y = height / 2 / z - scrollY;
+    const f = app.scene.getNonDeletedElements().find((e) => e.type === "frame" && x > e.x && x < e.x + e.width && y > e.y && y < e.y + e.height);
+    if (!f || (f.width * z < width / 2 && f.height * z < height / 2)) return;
+    const i = STOPS.findIndex((s) => s.id === f.id || s.more.some(([id]) => id === f.id)); if (i < 0) return;
+    const m = STOPS[i].more.findIndex(([id]) => id === f.id);
+    if (i !== st.i) go(i, true); if (m !== st.m) { st.m = m; save(); draw(); }
+  };
 
   // ---- actions
   const close = () => { const l = open(); if (l) l[2] = Date.now(); return !!l; };
   const start = () => { st.t0 = st.t0 || Date.now(); st.log.push([st.i, Date.now(), null]); };
-  const go = (i) => { if (i < 0 || i >= STOPS.length || i === st.i) return; const ran = close(); st.i = i; if (ran) start(); save(); jump(); draw(); };
+  const go = (i, stay) => { if (i < 0 || i >= STOPS.length || i === st.i) return; const ran = close(); st.i = i; st.m = -1; if (ran) start(); save(); if (!stay) jump(); draw(); };
+  const side = (m) => { if (m < -1 || m >= STOPS[st.i].more.length) return; st.m = m; save(); jump(); draw(); };
   const toggle = () => {
     if (!close()) start();
     save(); draw(); if (open() && navigator.wakeLock) navigator.wakeLock.request("screen").catch(() => {});
@@ -59,6 +76,8 @@
     let act;
     if (e.key === "PageDown" || (e.key === "ArrowRight" && !busy)) act = () => go(st.i + 1);
     else if (e.key === "PageUp" || (e.key === "ArrowLeft" && !busy)) act = () => go(st.i - 1);
+    else if (onBoard && !busy && e.key === "ArrowDown" && !(e.target.closest && e.target.closest(".scroll"))) act = () => side(st.m + 1);
+    else if (onBoard && !busy && e.key === "ArrowUp" && !(e.target.closest && e.target.closest(".scroll"))) act = () => side(st.m - 1);
     else if (e.key === " " && !board && e.target.tagName !== "BUTTON") act = toggle;
     if (act) { e.preventDefault(); e.stopImmediatePropagation(); act(); }
   };
@@ -82,27 +101,24 @@
     .day{position:relative;margin:16px 12px 16px 0}
     .hr{position:absolute;left:0;right:0;border-top:1px solid #e4e7ec}.hr span{position:absolute;left:0;top:-9px;width:46px;text-align:right;font-size:13px;color:#5a6478;background:#fff}
     .hr.half{border-top-style:dashed;left:52px}.hr.half span{left:-52px}
-    .plan{position:absolute;left:54px;width:8px;border-radius:3px}
+    .gap{position:absolute;left:54px;width:8px;border-radius:4px;background:#a63f1d;z-index:2}.gap.early{background:#0f6b65}
     .day ol{list-style:none;margin:0;padding:0}
-    .ev{position:absolute;left:68px;right:0;margin:0;border:0;border-left:4px solid var(--ink);border-radius:5px;background:var(--pale);color:#1f3461;min-height:0;padding:0 8px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;text-align:left;font:600 14px/21px system-ui,sans-serif;overflow:hidden}
+    .ev{position:absolute;left:68px;right:0;margin:0;border:0;border-radius:6px;background:var(--pale);color:#1f3461;min-height:0;padding:0 10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;text-align:left;font:600 14px/18px system-ui,sans-serif;overflow:hidden}
     .ev:hover{background:var(--pale);box-shadow:inset 0 0 0 2px var(--ink)}.ev span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev .m{font-weight:400;flex:none;font-variant-numeric:tabular-nums}
-    .ev.done{background:#f1f3f6;border-left-color:#a9b1bf;color:#5a6478;font-weight:400}
-    .ev.skip{background:#fff;box-shadow:inset 0 0 0 1px #a9b1bf;border-left-color:#a9b1bf;color:#5a6478}
+    .ev.done{background:#f1f3f6;color:#5a6478;font-weight:400}
     .ev[aria-current]{background:var(--ink);color:#fff;font-weight:700}
-    .ev i{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,#0000 0 7px,#ffffff40 7px 10px);border-top:2px dashed #fff}
     .line{position:absolute;left:0;right:-12px;height:0;border-top:3px solid #1f3461;z-index:3;pointer-events:none;box-shadow:0 0 0 1px #fff}
     .line span{position:absolute;left:2px;top:-13px;background:#1f3461;color:#fff;font:700 13px/22px system-ui,sans-serif;padding:0 6px;border-radius:11px;min-width:46px;text-align:center}
     .sun{position:absolute;left:52px;right:0;border-top:2px dotted #7a5b0b;z-index:2;pointer-events:none}.sun span{position:absolute;right:6px;top:-11px;background:#fff3cf;color:#7a5b0b;font:600 13px/20px system-ui,sans-serif;padding:0 8px;border-radius:10px}
     .find{position:absolute;right:20px;bottom:12px;min-height:40px;padding:0 14px;font-size:15px;box-shadow:0 2px 8px #1f346133;z-index:4}
     .foot{border-top:1px solid #d5d9e1;padding:12px 16px;overflow-y:auto}
-    dl{margin:0;display:grid;gap:8px}dt{font-size:13px;color:#5a6478}dd{margin:0}.ask dd{font-size:19px;font-weight:600;line-height:1.25}
+    dl{margin:0;display:grid;gap:8px}dt{font-size:13px;color:#5a6478}dd{margin:0}dd b{display:block}.ask dd{font-size:19px;font-weight:600;line-height:1.25}
     [hidden]{display:none!important}
     .warn{color:#a63f1d;font-weight:600;margin:0 0 8px}
     .again{min-height:36px;padding:0 12px;font-size:14px;margin-top:14px}
     @container (min-width:760px){.in{grid-template:auto minmax(0,1fr)/minmax(300px,2fr) 3fr}.head{border:0;padding:20px}.mid{grid-area:1/2/3/3;border-left:1px solid #d5d9e1}.foot{border:0;padding:12px 20px}.now{display:block}.time{font-size:84px;letter-spacing:-2px;margin-top:20px}.title{font-size:26px;white-space:normal;margin-top:8px}.ask dd{font-size:24px}dl{gap:16px}}
     .chip{all:initial;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:99999;display:flex;gap:6px;align-items:center;background:#fff;border:1px solid #8a93a5;border-radius:14px;padding:6px;font-family:system-ui,sans-serif}
     .chip button{min-height:40px;min-width:44px;padding:0 12px;font-size:15px}.chip .play{width:80px;padding:0}.chip span{font:700 22px system-ui,sans-serif;color:#1f3461;width:92px;text-align:center;font-variant-numeric:tabular-nums}`;
-  const INK = { explain: ["#2b66a8", "#e3edf8"], do: ["#0f6b65", "#dcefec"], show: ["#6f47a6", "#ece4f7"], break: ["#5a5a55", "#eeeeec"] };
   const make = (doc, tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const button = (doc, text, fn, cls, label) => { const b = make(doc, "button", cls, text); b.type = "button"; b.onclick = fn; if (label) b.setAttribute("aria-label", label); return b; };
   const sheet = (win, root) => { const s = new win.CSSStyleSheet(); s.replaceSync(CSS); root.adoptedStyleSheets = [s]; };
@@ -118,7 +134,7 @@
     const now = add(head, "div", "now"); P.time = add(now, "div", "time"); P.time.setAttribute("role", "timer"); P.title = add(now, "h1", "title");
 
     const mid = add(box, "div", "mid"), scroll = add(mid, "div", "scroll"); scroll.tabIndex = 0; scroll.setAttribute("role", "region"); scroll.setAttribute("aria-label", "The morning, stop by stop");
-    const day = add(scroll, "div", "day"), grid = add(day, "div"), done = add(day, "ol"), next = add(day, "ol"); grid.setAttribute("aria-hidden", "true");
+    const day = add(scroll, "div", "day"), grid = add(day, "div"), list = add(day, "ol"), gap = add(day, "div", "gap"); grid.setAttribute("aria-hidden", "true");
     const sun = add(day, "div", "sun"); add(sun, "span", "", "Dhuhr " + clock(PRAYER)); const line = add(day, "div", "line"); P.clock = add(line, "span");
     let free = false; const find = button(doc, "Go to now", () => { free = false; draw(); }, "find"); mid.append(find);
     const roam = () => { free = true; find.hidden = false; };
@@ -128,53 +144,54 @@
 
     const foot = add(box, "div", "foot"); P.warn = add(foot, "p", "warn"); P.warn.setAttribute("role", "status"); const dl = add(foot, "dl");
     const row = (h, cls) => { const d = add(dl, "div", cls); add(d, "dt", "", h); return [d, add(d, "dd")]; };
-    P.ask = row("Ask the room", "ask"); P.show = row("You show"); P.they = row("They do");
+    P.ask = row("Ask the room", "ask"); P.show = row("You show"); P.they = row("They do"); P.more = row("Side trips. Press ↓ to open one, ↑ to go back");
     // Starting over can't be undone, so it asks once.
     const again = button(doc, "Start over", () => { if (again.textContent === "Start over") { again.textContent = "Clear all times?"; win.setTimeout(() => (again.textContent = "Start over"), 4000); } else { st = fresh(); free = false; save(); jump(); draw(); again.textContent = "Start over"; } }, "again");
     foot.append(again); root.append(box); host.append(root);
 
-    // One block per key. Blocks are moved, not rebuilt, so a click or the focus is never lost.
-    const evs = new Map(); let used, lo = 0;
+    // The blocks stay at their planned times. Only the line, the gap and the notes in the blocks change.
+    let lo = 0, hi;
     const place = (e, a, b) => { e.style.top = (a - lo) * PX + "px"; if (b != null) e.style.height = Math.max(2, (b - a) * PX - 2) + "px"; };
-    const ev = (key, list, i, a, b, cls, note) => {
-      let e = evs.get(key);
-      if (!e) { const li = add(list, "li"); e = button(doc, "", () => { free = false; go(i); draw(); }); e.append(make(doc, "span", "", STOPS[i].title), make(doc, "span", "m")); e.style.setProperty("--ink", INK[STOPS[i].kind][0]); e.style.setProperty("--pale", INK[STOPS[i].kind][1]); li.append(e); evs.set(key, e); }
-      used.add(key); place(e, a, b); e.className = "ev " + cls; e.children[1].textContent = note; e.title = `${STOPS[i].title}, ${note}`;
-      const tiny = (b - a) * PX < 18; e.firstChild.hidden = e.children[1].hidden = tiny; if (tiny) e.setAttribute("aria-label", e.title); else e.removeAttribute("aria-label"); return e;
-    };
-    let gridKey;
-    const drawGrid = (from, to) => {
-      if (gridKey === from + "," + to) return; gridKey = from + "," + to; grid.replaceChildren(); day.style.height = (to - from) * PX + "px";
+    const evs = STOPS.map((s, i) => {
+      const e = button(doc, "", () => { free = false; go(i); draw(); }, "ev"); e.append(make(doc, "span", "", s.title), make(doc, "span", "m"));
+      e.style.setProperty("--pale", s.col[0]); e.style.setProperty("--ink", s.col[1]); add(list, "li").append(e); return e;
+    });
+    const drawDay = (from, to) => {
+      if (lo === from && hi === to) return; lo = from; hi = to; grid.replaceChildren(); day.style.height = (to - from) * PX + "px";
       for (let m = from; m <= to; m += 30) { const h = add(grid, "div", (m + START) % 60 ? "hr half" : "hr"); add(h, "span", "", clock(m)); h.dataset.m = m; place(h, m); }
-      STOPS.forEach((s, i) => { const b = add(grid, "div", "plan"); b.style.background = INK[s.kind][0]; place(b, PLAN[i], PLAN[i] + s.min); });
+      STOPS.forEach((s, i) => place(evs[i], PLAN[i], PLAN[i] + s.min)); place(sun, PRAYER);
     };
-    let shown = -1;
+    let shown;
     const view = () => {
-      const s = STOPS[st.i], l = left(st.i), t = st.t0 ? at(Date.now()) : 0, end = eta(STOPS.length), late = Math.round(end - TOTAL);
-      const skipped = STOPS.map((_, i) => i).filter((i) => i < st.i && spent(i) < 2e4);
-      root.style.setProperty("--ink", INK[s.kind][0]);
+      const s = STOPS[st.i], l = left(st.i), t = minute(), end = eta(STOPS.length), late = Math.round(end - TOTAL), looking = late < -15;
+      root.style.setProperty("--ink", s.col[1]);
       P.time.textContent = (l < 0 ? "+" : "") + mmss(l); P.go.textContent = open() ? "Pause" : st.t0 ? "Go on" : "Start";
       P.warn.textContent = problem; P.warn.hidden = !problem;
-      P.pace.textContent = !st.t0 ? "Not started" : late === 0 ? "On time" : late > 0 ? `${late} min behind` : `${-late} min ahead`;
-      P.next.textContent = st.i < BREAK ? `Break ${clock(eta(BREAK))}, plan ${clock(PLAN[BREAK])}` : `End ${clock(end)}, plan ${clock(TOTAL)}`;
+      P.pace.textContent = !st.t0 ? "Not started" : looking ? "Looking ahead" : late === 0 ? "On time" : late > 0 ? `${late} min behind` : `${-late} min ahead`;
+      const n = st.i < BREAK ? BREAK : STOPS.length, plan = n === BREAK ? PLAN[BREAK] : TOTAL, real = looking || !st.t0 ? plan : eta(n);
+      P.next.textContent = (n === BREAK ? "Break " : "End ") + clock(real) + (clock(real) === clock(plan) ? "" : `, plan ${clock(plan)}`);
 
-      lo = Math.min(0, Math.floor(Math.min(t, st.log.length ? at(st.log[0][1]) : 0) / 30) * 30);
-      drawGrid(lo, Math.ceil((Math.max(end, TOTAL) + skipped.length * 3 + 6) / 30) * 30);
-      used = new Set(); const cur = open();
-      st.log.forEach((e, k) => { if (e !== cur && e[2] - e[1] >= 2e4) { const m = Math.round((e[2] - e[1]) / 6e4); ev("p" + k, done, e[0], at(e[1]), at(e[2]), "done", `${m} min, plan ${STOPS[e[0]].min}`); } });
-      const from = cur ? at(cur[1]) : t, stop = t + rem(st.i), e = ev("f" + st.i, next, st.i, from, Math.max(stop, from + 2.75), "", l < 0 ? `${Math.floor(-l / 6e4)} min over` : `until ${clock(stop)}`);
-      // The striped part is the time after the plan for this stop.
-      let over = e.querySelector("i"); if (!over) { over = make(doc, "i"); e.append(over); } over.style.height = Math.min(t - from, Math.max(0, -l / 6e4)) * PX + "px"; over.hidden = l >= 0;
-      let m = Math.max(stop, from + 2.75);
-      for (let i = st.i + 1; i < STOPS.length; i++) if (rem(i) > 0.5) { ev("f" + i, next, i, m, m + rem(i), "", `${clock(eta(i))}, ${Math.round(rem(i))} min`); m += rem(i); }
-      for (const i of skipped) { m += 3; ev("f" + i, next, i, m, m + 3, "skip", "Skipped"); }
-      evs.forEach((e, k) => { if (!used.has(k)) { e.parentNode.remove(); evs.delete(k); } else if (k === "f" + st.i) e.setAttribute("aria-current", "step"); else { e.removeAttribute("aria-current"); const o = e.querySelector("i"); if (o) o.remove(); } });
-      place(line, t); P.clock.textContent = clock(Math.floor(t)); place(sun, PRAYER);
+      drawDay(Math.min(0, Math.floor(t / 30) * 30), Math.ceil((Math.max(t, TOTAL) + 6) / 30) * 30);
+      evs.forEach((e, i) => {
+        const cur = i === st.i, m = Math.round(spent(i) / 6e4), done = !cur && spent(i) >= 2e4;
+        e.className = done ? "ev done" : "ev"; if (cur) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current");
+        e.lastChild.textContent = done ? `✓ ${m} min, plan ${STOPS[i].min}` : cur && st.t0 && l < 0 ? `${Math.floor(-l / 6e4)} min over` : `${clock(PLAN[i])}, ${STOPS[i].min} min`;
+      });
+      place(line, t); P.clock.textContent = clock(Math.floor(t));
+      // The bar joins the line to the place in the plan where you really are.
+      gap.hidden = !st.t0 || looking || !late; if (!gap.hidden) { place(gap, Math.min(t, t - late), Math.max(t, t - late)); gap.className = late > 0 ? "gap" : "gap early"; }
       grid.querySelectorAll(".hr").forEach((h) => (h.firstChild.hidden = Math.abs(h.dataset.m - t) * PX < 20));
-      find.hidden = !free; if (!free) scroll.scrollTop = (t - lo) * PX - scroll.clientHeight * 0.3;
-      if (shown === st.i) return; shown = st.i;
+      find.hidden = !free;
+      if (!free) {
+        // Scroll only when the stop (and the line, if both fit) would leave the screen.
+        const H = scroll.clientHeight, y = (m) => (m - lo) * PX + 16; let a = y(PLAN[st.i]), b = y(PLAN[st.i] + s.min);
+        if (Math.max(b, y(t)) - Math.min(a, y(t)) < H - 40) { a = Math.min(a, y(t)); b = Math.max(b, y(t)); }
+        if (a - 16 < scroll.scrollTop || (b + 16 > scroll.scrollTop + H && a - 24 > scroll.scrollTop + 1)) scroll.scrollTop = Math.max(0, a - 24);
+      }
+      if (shown === st.i + "," + st.m) return; shown = st.i + "," + st.m;
       P.title.textContent = s.title; P.back.disabled = !st.i; P.fwd.disabled = st.i === STOPS.length - 1; foot.scrollTop = 0;
       for (const k of ["ask", "show", "they"]) { P[k][1].textContent = s[k] || ""; P[k][0].hidden = !s[k]; }
+      P.more[1].replaceChildren(...s.more.map(([, name], i) => make(doc, i === st.m ? "b" : "div", "", name))); P.more[0].hidden = !s.more.length;
     };
     views.add(view); view(); return () => views.delete(view);
   };
@@ -204,6 +221,6 @@
     const host = document.getElementById("timer"); const sh = host.attachShadow({ mode: "open" }); sheet(window, sh); panel(window, sh);
     const f = document.getElementById("float"); if (f) { f.hidden = !window.documentPictureInPicture; f.onclick = notes; }
   }
-  document.addEventListener("visibilitychange", draw); setInterval(draw, 250); draw();
-  window.__workshop = { notes, go, toggle, get state() { return st; } };
+  document.addEventListener("visibilitychange", draw); setInterval(() => { if (onBoard) follow(); draw(); }, 250); draw();
+  window.__workshop = { notes, go, side, toggle, get state() { return st; } };
 })();

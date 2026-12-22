@@ -2,3 +2,4 @@
 board/shots/
 __pycache__/
 board/.canvas-url
+node_modules/

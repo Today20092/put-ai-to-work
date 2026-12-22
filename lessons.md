@@ -44,11 +44,11 @@ You don't learn every tool. You learn how to think. These five questions work fo
 | 4. What must it never do alone? | Remove a post. It asks me. |
 | 5. How will I check? | I read what it found |
 
-### 6. Your job card
+### 6. Write down one job
 
-A clear job gets clear work.
+A clear job gets clear work. A **job card** is one page about one job you want AI to do. It answers the five questions.
 
-**Do it:** Copy the card, fill it in, and ask someone if anything is missing. Keep it: this is your homework.
+**Do it:** Pick one boring job. Copy the card, fill it in, and ask someone if anything is missing. Keep it: this is your homework.
 
 ```text
 I want:
@@ -80,21 +80,29 @@ All three are good, and the best one changes every few months. Each has things i
 | Gemini 4 Neon | 57 | 14 | $4.39 |
 | GPT-6.3 Astra | 58 | 5 | $2.39 |
 
-**Do it:** Look at your job card. What matters most: smart, fast or cheap?
+**Do it:** Look at the job you wrote down. What matters most: smart, fast or cheap?
 
 ### 9. Get on the same page
 
 Why do people get weak results? The AI starts every new chat empty. It doesn't know you, your idea or what you're thinking. The fastest fix is to let it ask you questions. Go back and forth: “I like this. I don't like that.” Stop when you both mean the same thing. Some people call this **grilling**, and there is a [skill for it](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling): it asks a few questions at a time, suggests an answer for each, looks up facts by itself, and waits for your yes. Then ask it to write the plan in a file. One agent, or many, can work from that file.
 
-**Do it:** Use your job card. Say this, then answer its questions:
+**A new chat knows nothing.** A new chat is empty. As you talk, it fills up. A very long chat gets too full, so the AI shortens the old part and loses details. Keep your plan in a file.
+
+**Do it:** Use the job you wrote down. Say this, then answer its questions:
 
 ```text
-Interview me about my idea. Ask one question at a time, and suggest an answer. Look up facts yourself. Don't start until I say we're on the same page.
+Interview me about my idea. Ask one question at a time, and suggest an answer. Don't start until I say we're on the same page.
 ```
 
 ### 10. Projects and threads
 
 A **project** is a folder for one kind of work. A **thread** is one chat about one thing, and it remembers only that chat. When a chat gets very long, the AI shortens the old part to make room, and details get lost. So keep your plan in a file. A quick question needs no project. Some people make a folder for each kind of work. Others keep one big folder with every project inside.
+
+**This is T3 Code.** T3 Code is the app where you talk to your agent. On the left are your threads, with the project's name above each one. At the bottom you type, or press the microphone.
+
+**A project is a folder.** The project in T3 Code and the folder on your computer are the same thing. What the agent makes, you find there.
+
+**A thread is one chat.** A thread is one chat about one thing. It remembers only that chat. For a new job, start a new thread. Many threads can work in one project.
 
 **Do it:** Make a project called Workshop.
 
@@ -109,20 +117,24 @@ Look at my Downloads folder and tell me what's in it. Don't change anything. The
 ```
 
 ```text
-Make a folder called workshop on my Desktop. In it, make a nice one-page dinner invitation I can open in my browser.
+Make a folder called workshop on my Desktop. In it, make a nice dinner invitation I can open in my browser.
 ```
 
-### 12. When it goes wrong
+### 12. You're in charge
 
-Being wrong is normal. Checking is your job. Press stop any time. Say what you see. Ask what happened. Say “undo that”. Always check before it **sends, deletes, pays or publishes**.
+It usually goes well, and you stay in charge. Press stop any time. Say what you see. Ask what happened. Say “go back”. Tell it to ask you before it **sends, deletes, pays or publishes**.
 
 ## Your website
 
 ### 13. How a website reaches you
 
-A website is files, on a computer that's always on (hosting), with an address (a domain). Like a shop: things on the shelves, a building that never closes, and a street address.
+A website is files: words and pictures. They sit on a computer that's always on (the host). The address (a domain) is what people type. Then you see the page.
 
-**Do it:** Explain it to a friend in your own words.
+**Do it:** Ask your agent to explain it, then explain it to a friend in your own words.
+
+```text
+Explain how a website reaches me, like I'm new.
+```
 
 ### 14. Plan your website
 
@@ -136,7 +148,9 @@ I want a one-page website. Interview me, one question at a time, about who it's 
 
 ### 15. Build it
 
-AI has no taste. You do. Tell it: “I like this. I don't like that. Change it.”
+AI has no taste. You do. Tell it: “I like this. I don't like that. Change it.” Then do it again.
+
+**You are the valuable part.** Ask for “a bakery website” and you get one like all the others. The valuable part is you: your taste, your direction, your opinion and your values. Don't ask AI for those. Bring them, and let AI help you make what you see in your mind.
 
 **Do it:** Say this, then ask for three changes:
 
@@ -146,17 +160,27 @@ The plan is good. Build it in my workshop folder. Make it look good on a phone. 
 
 ### 16. Learn the right words
 
-Learn from the AI while you work. Experts have exact words, and the exact word gets you closer to what you want. “Make it pop” is *contrast*. “It feels crowded” is *white space*. “What do I read first?” is *hierarchy*. “Things don't line up” is a *grid* problem. The [reframe skill](skills/reframe/SKILL.md) teaches your agent to do this for any subject.
+Say “orange” and we both see one, with no orange in the room. That's what words do: they put the same picture in both minds. So the right word gets you and the AI on the same page faster. “Make it pop” is *contrast*. “It feels crowded” is *white space*. “What do I read first?” is *hierarchy*. “Things don't line up” is a *grid* problem. The [reframe skill](skills/reframe/SKILL.md) teaches your agent to find the expert words for any subject.
+
+**One word, one picture.** Two people can talk about an orange with no orange in the room, because the word means the same thing to both.
+
+**AI is the hands, you're the mind.** AI is the hands. You're the mind. You don't need to learn how to write the code. Learn the idea behind it, so you can say what you want. Ask AI to teach you, often.
 
 **Do it:** Say this:
 
 ```text
-Look at my website. What would a professional designer call the things I like and don't like? Teach me three words, then use them to improve it.
+Look at my website. Teach me three words a designer would use for what I like and don't like. Then use them to improve it.
+```
+
+```text
+Teach me the idea behind what you just did, in simple words.
 ```
 
 ### 17. Put it online
 
 Now anyone in the world can open it.
+
+**Two kinds of website.** A **static** website is like a poster: everyone sees the same page. A **dynamic** website is like a shop worker: it answers each person, with carts, logins and payments. Shopify stores work this way. Cloudflare [hosts static pages for free](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
 
 **Do it:** Say this, then open the link on your phone:
 
@@ -168,17 +192,25 @@ Publish this website on my Cloudflare account at a free address. Ask me before y
 
 ### 19. Never lose your work
 
-GitHub keeps every version of your work, so you can always go back. You don't need it to put your website online. When you want it, make a free account and ask your agent to save your work there.
+GitHub keeps every version of your folder, so you can always go back. You don't need it to put your website online. When you want it, make a free account and ask your agent to save your work there.
 
-### 20. Same thinking, other jobs
+**Do it:** Ask your agent:
 
-The same five questions work for other jobs. Help run a Facebook group: it asks before it removes a post. Edit a video: you film and talk, it edits. Design a flyer: see the [graphic-design skill](skills/graphic-design/SKILL.md). Work from your phone: Tailscale links it to your computer.
+```text
+What is GitHub? Explain it like I'm new.
+```
 
-**Do it:** Pick one and fill a job card for it.
+### 20. Not only websites
+
+AI isn't only for websites. You make something on the screen, and then it's real. Design a flyer and print it: see the [graphic-design skill](skills/graphic-design/SKILL.md). Write a book in your own words, and let AI design the pages. Film a video, and let AI edit it. Map out a project, then build it with your hands.
+
+**Do it:** Name one real thing you want to make.
 
 ### 21. Save it as a skill
 
-A job card is what you say once. A **skill** is saved instructions your agent uses again. A **workflow** is skills in a row. You can download other people's skills. Read them first, then change them to fit you.
+A **skill** is saved instructions your agent uses again. A **workflow** runs by itself, every day or every week. Other people share skills. Read one before you use it, then change it to fit you.
+
+**A workflow runs by itself.** A workflow wakes the agent up, the agent does the job, shows you the result and asks what you think. Then it waits for the next time. That's how a bot works.
 
 **Do it:** When a job goes well, say this:
 
@@ -195,6 +227,8 @@ That worked. Save how we did it as a skill, so I can use it again.
 ### 23. What is technology for?
 
 We cross the world in a day. We talk to family in any country. We send goods and help anywhere. Technology should help us do things in the real world. You don't need to be a developer: show the AI a real problem, in words, photos or video, and work on an answer together. Watch: [the factory school, and the Islamic way of learning](https://youtu.be/dmi04MiVuHU?t=1142), Imam Tom Facchine, Yaqeen Institute.
+
+**“Computer” was a person's job.** Before the machines, “computer” was a person's job: doing math by hand. The machines came and many of those jobs ended. Some of those people [became programmers](https://www.nasa.gov/centers-and-facilities/jpl/when-computers-were-human). The same machines gave us so much more. AI takes the boring part. Your direction stays.
 
 **Do it:** Ask someone: where is technology going? What do we not want it to do?
 
