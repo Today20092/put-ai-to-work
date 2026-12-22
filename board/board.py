@@ -50,9 +50,9 @@ def note(x,y,w,h,fill,s,size,wrap):
     nid=newid(); lines=textwrap.wrap(s,wrap); th=len(lines)*size*1.25
     add(id=nid,type="rectangle",x=x,y=y,width=w,height=h,backgroundColor=fill,strokeColor=NAVY,fillStyle="solid",strokeWidth=1,roughness=0,roundness={"type":3},boundElements=[{"id":nid+"t","type":"text"}])
     add(id=nid+"t",type="text",x=x+10,y=y+(h-th)/2,width=w-20,height=th,text="\n".join(lines),originalText=s,fontSize=size,fontFamily=5,strokeColor=NAVY,textAlign="center",verticalAlign="middle",containerId=nid)
-S=[("made","10:00",6,"show","I made these by talking"),("which","10:06",10,"explain","Chat, agent or bot?"),("sort","10:16",5,"do","Which one would you use?"),("five","10:21",10,"explain","Five questions"),("card","10:31",9,"do","Your job card")],\
+S=[("story","10:00",3,"show","I filmed. AI did the rest."),("made","10:03",3,"show","I made these by talking"),("which","10:06",10,"explain","Chat, agent or bot?"),("sort","10:16",5,"do","Which one would you use?"),("five","10:21",10,"explain","Five questions"),("card","10:31",9,"do","Your job card")],\
 [("wake","10:40",15,"do","Wake up your agent"),("project","10:55",7,"explain","Projects and threads"),("look","11:02",16,"do","Look, then make"),("wrong","11:18",5,"explain","When it goes wrong")],\
-[("web","11:23",8,"explain","How a website reaches you"),("plan","11:31",9,"do","Plan your website"),("build","11:40",25,"do","Build it"),("save","12:05",10,"do","Save it"),("online","12:15",20,"do","Put it online"),("dhuhr","12:35",20,"break","Dhuhr and snacks")],\
+[("web","11:23",8,"explain","How a website reaches you"),("plan","11:31",9,"do","Plan your website"),("build","11:40",25,"do","Build it"),("online","12:05",25,"do","Put it online"),("save","12:30",5,"show","Never lose your work"),("dhuhr","12:35",20,"break","Dhuhr and snacks")],\
 [("jobs","12:55",10,"show","Same thinking, other jobs"),("skill","1:05",6,"do","Save it as a skill"),("path","1:11",4,"explain","Pick your path"),("future","1:15",5,"explain","Where this is going")]
 BLOCK=["Think","Your agent","Your website","What's next"]
 assert sum(s[2] for b in S for s in b)==200   # plus 10 for questions
@@ -72,7 +72,7 @@ for r,b in enumerate(S):
     for q,s in enumerate(b):
         x=540+q*465; box(x,y,440,150,KIND[s[3]][0],link=HOST+s[0]); text(x+24,y+18,56,str(num[s[0]]),30,KIND[s[3]][1]); text(x+72,y+16,350,s[4],36)
 xx=2140
-for id,l,sub in (("questions","Ask a question","Any time"),("sites","Our websites","After 12:15")):
+for id,l,sub in (("questions","Ask a question","Any time"),("sites","Our websites","After 12:05")):
     box(xx,1330,570,130,"#ffffff",NAVY,link=HOST+id); text(xx+28,1342,500,l,42); text(xx+28,1402,500,sub,30,GREY); xx+=600
 x=540
 for k in ("explain","do","show"): pill(x,1375,k); x+=len(KIND[k][2])*17+80
@@ -83,6 +83,12 @@ def stop(id):
     _,t,_,k,title=flat[id]; x,y=pos[id]; frame(id,x,y,f"{num[id]}. {title}"); pill(x+90,y+60,k); text(x+90,y+126,1420,title,BIG)
     text(x+1420,y+66,110,t,30,GREY); text(x+1350,y+832,170,"Back to map",28,"#2b66a8",link=HOST+"map"); return x+90,y
 W=1420
+def chain(x,y,items,kind,h=290):
+    for k,(t,b) in enumerate(items):
+        bx=x+k*365; box(bx,y,300,h,KIND[kind][0]); assert text(bx+28,y+22,262,t,50,KIND[kind][1])<=y+100,t; assert text(bx+28,y+110,255,b,36)<=y+h,b
+        if k<len(items)-1: arrow(bx+308,y+h/2,48)
+x,y=stop("story"); chain(x,y+262,[("Phone","I film and talk"),("Computer","The video moves itself here"),("AI","Edits it, with captions and graphics"),("YouTube","Posts it, with a title and text")],"show",270)
+img("video",x,y+590,440,220,"https://youtu.be/Xmz7OWO1lRw"); text(x+490,y+625,860,"What did I do by hand?",70,KIND["do"][1])
 x,y=stop("made")
 for k,(im,c,l) in enumerate([("video","A video","https://youtu.be/Xmz7OWO1lRw"),("pamphlet","A pamphlet","https://youtu.be/lGROb3cuoWk"),("flyers","Our flyers",None),("podcast","A podcast tool","https://youtu.be/OFSipS6v0w4"),("camera","A camera tool","https://today20092.github.io/lut_builder/"),("studio","A prayer time tool","https://studio.ourjamaah.org")]):
     ix=x+(k%3)*490; iy=y+262+(k//3)*280; img(im,ix,iy,440,220,l); text(ix,iy+226,440,c,SMALL)
@@ -119,19 +125,17 @@ x,y=stop("look"); z=say(x,y+262,W,"Look at my Downloads folder and tell me what'
 x,y=stop("wrong"); steps(x,y+290,[("Stop it","Press stop any time."),("Show it","Say what you see."),("Ask why","“What happened?”"),("Go back","“Undo that.”")],360,KIND["explain"][1])
 box(x,y+560,W,210,RED[0]); text(x+44,y+585,1300,"Check before it",SMALL,RED[1]); text(x+44,y+640,1340,"sends, deletes, pays or publishes",66)
 x,y=stop("web")
-for k,(h,b) in enumerate([("Files","Words, looks and pictures"),("Hosting","A computer that's always on"),("Address","What people type"),("You","Your browser shows the page")]):
-    bx=x+k*365; box(bx,y+290,300,290,KIND["explain"][0]); text(bx+28,y+312,260,h,54,KIND["explain"][1]); text(bx+28,y+400,255,b,36)
-    if k<3: arrow(bx+308,y+435,48)
+chain(x,y+290,[("Files","Words, looks and pictures"),("Hosting","A computer that's always on"),("Address","What people type"),("You","Your browser shows the page")],"explain")
 text(x,y+650,W,"Like a shop: things on the shelves, a building that never closes, and a street address.",42,GREY)
 x,y=stop("plan"); z=say(x,y+270,W,"I want a one-page website. Ask me five questions, one at a time, about who it's for and what it should say. Then show me a plan. Don't build it yet.",48)
 z=text(x,z+44,W,"No idea? A page about you, a small shop, or an event.",40); text(x,z+16,1250,"Everyone can see it: no home address, no photos of children.",SMALL,RED[1])
 x,y=stop("build"); z=say(x,y+262,W,"The plan is good. Build it in my workshop folder. Make it look good on a phone. Open it when it's done.",44)
 z=text(x,z+44,W,"AI has no taste. You do.",76,KIND["do"][1]); text(x,z+14,W,"“I like this. I don't like that. Change it.”",44)
-x,y=stop("save"); z=say(x,y+270,W,"Save this version and put it on my GitHub. Walk me through signing in, and tell me what each step does.",46)
+x,y=stop("save"); z=text(x,y+280,W,"GitHub keeps every version, so you can always go back.",48)+30
 for k,h in enumerate(("Version 1","Version 2","Oops","Back to 2")):
-    bx=x+k*365; box(bx,z+60,300,110,RED[0] if k==2 else KIND["do"][0]); text(bx+28,z+86,250,h,44,RED[1] if k==2 else KIND["do"][1])
+    bx=x+k*365; box(bx,z+60,300,110,RED[0] if k==2 else KIND["show"][0]); text(bx+28,z+86,250,h,44,RED[1] if k==2 else KIND["show"][1])
     if k<3: arrow(bx+308,z+115,48)
-text(x,z+210,1250,"GitHub keeps every version, so you can always go back.",36,GREY)
+text(x,z+230,1250,"You don't need it today. Your website is already online.",36,GREY)
 x,y=stop("online"); z=say(x,y+270,W,"Publish this website on my Cloudflare account at a free address. Ask me before you publish. Then give me the link.",48)
 z=text(x,z+56,W,"Now open it on your phone.",80,KIND["do"][1]); text(x,z+18,1250,"Then put your link on our wall.",44,link=HOST+"sites")
 x,y=stop("dhuhr"); z=text(x,y+330,W,"Back at 12:55",170); text(x,z+20,W,"Stuck? Find a helper now.",MID,GREY)
@@ -146,7 +150,7 @@ z=say(x,y+475,W,"That worked. Save how we did it as a skill, so I can use it aga
 x,y=stop("path")
 for k,(h,b) in enumerate([("A. Everyday work","Email, posts, videos, flyers, running a group. No code."),("B. Websites","More pages, your own domain, forms."),("C. Software","Apps, accounts and tools that fix a problem you have.")]):
     text(x+k*490,y+290,450,h,50,KIND["explain"][1]); text(x+k*490,y+370,430,b,38)
-rule(x,y+640,W); text(x,y+676,1250,"This week: give your agent one boring job.",54)
+rule(x,y+640,W); text(x,y+668,1230,"Homework: do the job on your card.\nStuck? Ask me.",54,KIND["do"][1])
 x,y=stop("future"); steps(x,y+290,[("Your problem","Show it words, photos or video."),("New doors","Work, business, research, energy."),("For everyone","Benefit all people, not only a paycheck.")],490,KIND["explain"][1])
 text(x,y+590,W,"What problem will you solve?",80,KIND["do"][1]); text(x,y+735,1250,"Watch: school as a factory, and a better way to learn. Imam Tom Facchine, Yaqeen Institute.",SMALL,GREY,link="https://youtu.be/dmi04MiVuHU?t=1142")
 def wall(id,name,x,head,sub,cols,rows,label):
@@ -161,14 +165,14 @@ LIVE=len(els)
 # ==== backstage: never in the live file
 F=None; LOCK=False; X=12400; y=0; BW=4300
 text(X,y,3000,"Backstage: our plan",130); text(X,y+175,3600,"Only you and I see this side. Move, edit or delete anything.",44,GREY)
-y=340; text(X,y,2000,"Decide these four",76)
-for k,(h,b) in enumerate([("Main message","“Give AI a computer, tell it what you want, and check its work.” Yes, or in your own words?"),("Opening","I'd play 30 seconds of your LUT video, then say: “I filmed it. I talked. The AI did the rest.”"),("One automated task each?","The website promises it. This plan has time for a demo only. I'd change the website."),("GitHub","Hands-on or demo? 20 new sign-ins can eat 10 minutes. I'd demo it.")]):
+y=340; text(X,y,2000,"Still to decide",76)
+for k,(h,b) in enumerate([("Opening clip","Play 30 seconds of the LUT video, or film a new one? I'd use the one you have. The story on stop 1 matters more than the clip."),("Help after the day","You'll help people with their job cards. Free or paid? How many weeks? People will ask."),("Harbor","An Our Jamaah account and an event, so people can prove they came?"),("The website","Put the new version live before any flyer goes out.")]):
     bx=X+k*1085; box(bx,y+130,1045,330,GOLD[0]); z=text(bx+36,y+152,980,h,52,GOLD[1]); z=text(bx+36,z+12,975,b,38); assert z<y+455,h
 y=960; text(X,y,2000,"The morning",76); text(X+860,y+30,3300,"Longer bar, more minutes. People do something at least every 16 minutes.",36,GREY)
-P={"made":("You had an idea. You talked. It got made.","Your LUT video, then the podcast tool","Guess which one took no code"),"which":("AI needs a computer to do real work.","The same request in chat and in an agent","Name one they've used"),"sort":("The job decides which one you need.","Drag the first job","Drag the rest, then add their own"),"five":("You don't learn every tool. You learn how to think.","Your Facebook helper, one question at a time","Say question 4 back to you"),"card":("A clear job gets clear work.","A weak request, then a good one","Fill the card. Swap."),
+P={"story":("You film and talk. The rest happens without you.","30 seconds of the video, then walk the four boxes","Guess what you did by hand"),"made":("You had an idea. You talked. It got made.","The pamphlet, then the podcast tool","Guess which one took no code"),"which":("AI needs a computer to do real work.","The same request in chat and in an agent","Name one they've used"),"sort":("The job decides which one you need.","Drag the first job","Drag the rest, then add their own"),"five":("You don't learn every tool. You learn how to think.","Your Facebook helper, one question at a time","Say question 4 back to you"),"card":("A clear job gets clear work.","A weak request, then a good one","Fill the card. Swap."),
 "wake":("It's on your computer now.","Open T3 Code, say salam","Get an answer. Helpers walk."),"project":("Keep each kind of work in its own folder.","Your flyers project, then your one big folder","Make a project called Workshop"),"look":("Start with a job that can't break anything.","Look, then make an invitation","Do both. Change one thing."),"wrong":("Being wrong is normal. Checking is your job.","A true story of a mistake","Say “undo that”"),"web":("Files, a computer that's always on, an address.","A folder, then the same page online","Explain it to a neighbour"),"plan":("Let it interview you.","The five questions request","Answer, then read the plan"),
-"build":("AI has no taste. You do.","Nothing. Walk the room.","Build, then refine three times"),"save":("Every version is kept.","“Save this version”","Save it, or skip if sign-in is slow"),"online":("Anyone in the world can open it.","Publish, open on a phone","Put the link on the wall"),"dhuhr":("","Set up the demos",""),
-"jobs":("The same five questions work for any job.","Facebook, video, flyer, phone","Spot the five questions"),"skill":("Explain it once. Use it again.","Your flyer skill","Save today's job as a skill"),"path":("Pick one. You don't need all three.","The three courses","Raise a hand for A, B or C"),"future":("People will value the problem you solve, not the code.","A photo in, an answer out. Then why you started this","Name one problem worth solving")}
+"build":("AI has no taste. You do.","Nothing. Walk the room.","Build, then refine three times"),"save":("Every version is kept.","Your GitHub: old versions, then go back",""),"online":("Anyone in the world can open it.","Publish, open on a phone","Put the link on the wall"),"dhuhr":("","Set up the demos",""),
+"jobs":("The same five questions work for any job.","Facebook, video, flyer, phone","Spot the five questions"),"skill":("Explain it once. Use it again.","Your flyer skill","Save today's job as a skill"),"path":("Pick one. You don't need all three.","The three courses","Raise a hand for A, B or C. Take the card home."),"future":("People will value the problem you solve, not the code.","A photo in, an answer out. Then why you started this","Name one problem worth solving")}
 C=[0,170,560,1290,2340,3340]
 y+=150
 for h,c in zip(("Start","Minutes","Stop","The point","You show","They do"),C): text(X+c,y,600,h,32,GREY)
@@ -183,7 +187,7 @@ for r,b in enumerate(S):
     y+=60
 rule(X,y-60,BW); text(X+C[0],y-36,150,"1:20",38,GREY); box(X+C[1],y-40,150,50,KIND["do"][1]); add(type="text",x=X+C[1]+12,y=y-34,width=44,height=38,text="10",fontSize=30,fontFamily=5,strokeColor="#ffffff"); text(X+C[2],y-38,700,"Your questions",42,KIND["do"][1]); text(X+C[3],y-36,1000,"Don't know? Ask the agent together.",36); text(X+C[4],y-36,900,"The question wall",36)
 y+=170
-for k,(h,ls) in enumerate([("They can now",["Tell a chat, an agent and a bot apart","Turn an idea into a clear job","Keep work in projects and threads","Say how a website reaches people","Publish a website","Save a job as a skill","Check before it sends, deletes, pays or publishes"]),("Next courses",["A. Everyday work: email, posts, videos, Facebook groups","B. Websites: domains, forms, Astro","C. Software: fix a problem you have, like CleanSlate"]),("Cut from the morning",["A lesson for each app: they ask the AI how","Setting up Tailscale: they see it, they don't install it","Skydive, MCP, code, commands","Buying a domain live"])]):
+for k,(h,ls) in enumerate([("They can now",["Tell a chat, an agent and a bot apart","Turn an idea into a clear job","Keep work in projects and threads","Say how a website reaches people","Publish a website","Save a job as a skill","Check before it sends, deletes, pays or publishes"]),("Next courses",["A. Everyday work: email, posts, videos, Facebook groups","B. Websites: domains, forms, Astro","C. Software: fix a problem you have, like CleanSlate"]),("Cut from the morning",["A lesson for each app: they ask the AI how","Setting up Tailscale: they see it, they don't install it","Setting up GitHub: they see it, they publish straight to Cloudflare","Everyone automating a task: they take a job card home","Skydive, MCP, code, commands","Buying a domain live"])]):
     bx=X+k*1450; z=text(bx,y,1300,h,64); z+=20
     for l in ls: z=text(bx,z,1330,l,36)+16
 text(X,y+640,BW,"Drafted with AI on December 22, 2026. Words in the lesson come from your three videos. Talk advice: Chris Anderson, “How to Give a Killer Presentation”, Harvard Business Review, June 2013.",28,GREY)
@@ -205,11 +209,12 @@ def save(name,part,fs):
     Path(name).write_text(json.dumps({"type":"excalidraw","version":2,"source":"https://excalidraw.com","elements":part,"appState":{"viewBackgroundColor":"#ffffff","gridSize":None},"files":{f["id"]:f for f in fs}},ensure_ascii=False,indent=1),encoding="utf-8",newline="\n")
 save("live-board.excalidraw",els[:LIVE],files); save("plan.excalidraw",els[LIVE:],[])
 # the same lessons as a page people can read at home. HOME: what it means, what to do.
-HOME={"made":("A video, a pamphlet, flyers and three tools. Each one started as an idea, said out loud to an AI. Watch how: [a video](https://youtu.be/Xmz7OWO1lRw), [a pamphlet](https://youtu.be/lGROb3cuoWk), [a podcast tool](https://youtu.be/OFSipS6v0w4).",""),
+HOME={"story":("I film on my phone. The video moves to my computer by itself. The AI edits it with me, then uploads it and writes the title, the description and the first comment. [Watch the video](https://youtu.be/Xmz7OWO1lRw).",""),
+"made":("A video, a pamphlet, flyers and three tools. Each one started as an idea, said out loud to an AI. Watch how: [a video](https://youtu.be/Xmz7OWO1lRw), [a pamphlet](https://youtu.be/lGROb3cuoWk), [a podcast tool](https://youtu.be/OFSipS6v0w4).",""),
 "which":("AI needs a computer to do real work. The question is which computer.","Name one of each that you have used."),
 "sort":("The job decides which one you need. Write a birthday message: chat. Rename 500 photos: agent. Check a page every morning: bot.","Think of a boring job you have. Which one fits it?"),
 "five":("You don't learn every tool. You learn how to think. These five questions work for any job.",""),
-"card":("A clear job gets clear work.","Copy the card, fill it in, and ask someone if anything is missing."),
+"card":("A clear job gets clear work.","Copy the card, fill it in, and ask someone if anything is missing. Keep it: this is your homework."),
 "wake":("Open [T3 Code](https://t3.codes/download), check that your AI is signed in, and start a new thread. It works on your own computer.","Say this:"),
 "project":("A **project** is a folder for one kind of work. A **thread** is one chat about one thing, and it remembers only that chat. A quick question needs no project. Some people make a folder for each kind of work. Others keep one big folder with every project inside.","Make a project called Workshop."),
 "look":("Start with a job that can't break anything.","Say both, one at a time. Then change one thing: the words, the colour or the size."),
@@ -217,11 +222,11 @@ HOME={"made":("A video, a pamphlet, flyers and three tools. Each one started as 
 "web":("A website is files, on a computer that's always on (hosting), with an address (a domain). Like a shop: things on the shelves, a building that never closes, and a street address.","Explain it to a friend in your own words."),
 "plan":("Let the AI interview you first. Everyone can see your website, so leave out your home address and photos of children.","Say this, then read the plan:"),
 "build":("AI has no taste. You do. Tell it: “I like this. I don't like that. Change it.”","Say this, then ask for three changes:"),
-"save":("GitHub keeps every version, so you can always go back.","Say this:"),
+"save":("GitHub keeps every version of your work, so you can always go back. You don't need it to put your website online. When you want it, make a free account and ask your agent to save your work there.",""),
 "online":("Now anyone in the world can open it.","Say this, then open the link on your phone:"),
 "jobs":("The same five questions work for other jobs. Help run a Facebook group: it asks before it removes a post. Edit a video: you film and talk, it edits. Design a flyer: see the [graphic-design skill](skills/graphic-design/SKILL.md). Work from your phone: Tailscale links it to your computer.","Pick one and fill a job card for it."),
 "skill":("A job card is what you say once. A **skill** is saved instructions your agent uses again. A **workflow** is skills in a row. You can download other people's skills. Read them first, then change them to fit you.","When a job goes well, say this:"),
-"path":("**A. Everyday work:** email, posts, videos, flyers, running a group. No code. **B. Websites:** more pages, your own domain, forms. **C. Software:** apps, accounts and tools that fix a problem you have.","Pick one. This week, give your agent one boring job."),
+"path":("**A. Everyday work:** email, posts, videos, flyers, running a group. No code. **B. Websites:** more pages, your own domain, forms. **C. Software:** apps, accounts and tools that fix a problem you have.","Pick one. Then your homework: do the job on your card. If you get stuck, write down what happened and ask us for help."),
 "future":("You don't need to be a developer. You need a problem. Show the AI words, photos or video of it, and work on an answer together. People will value the problem you solve, not the code. Some jobs will change, and new doors are opening in work, business, research and energy. As Muslims, let's learn these tools and use them to benefit everyone. Watch: [the factory school, and the Islamic way of learning](https://youtu.be/dmi04MiVuHU?t=1142), Imam Tom Facchine, Yaqeen Institute.","Name one problem worth solving.")}
 CARD="I want:\nIt needs to know:\nIt needs these tools:\nAsk me before it:\nI'll check by:"
 md=["# The lessons","","<!-- Written by board/board.py. Change the words there. -->","","Copy the text in a block and paste it to your agent.",""]

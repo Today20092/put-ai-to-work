@@ -8,13 +8,13 @@ Ask your agent to install any of these: "Install this for me, and tell me what e
 | --- | --- | --- |
 | T3 Code | The app where you talk to your agent | [t3.codes/download](https://t3.codes/download) |
 | ChatGPT or Claude | The AI itself. A paid plan is about $20 a month | [ChatGPT](https://chatgpt.com/pricing), [Claude](https://claude.com/pricing) |
-| GitHub | Keeps every version of your work | [github.com/signup](https://github.com/signup) |
 | Cloudflare | Puts your website online | [Sign up](https://dash.cloudflare.com/sign-up) |
 
 ## Make things
 
 | Tool | What it's for | Get it |
 | --- | --- | --- |
+| GitHub | Keeps every version of your work. You don't need it to put a website online | [github.com/signup](https://github.com/signup) |
 | ArtCraft | Free design apps your agent can use, for flyers, pictures and slides | [getartcraft.com](https://getartcraft.com) |
 | Excalidraw | A whiteboard. The workshop board is made with it | [excalidraw.com](https://excalidraw.com) |
 
