@@ -1,0 +1,31 @@
+# Tools
+
+Ask your agent to install any of these: "Install this for me, and tell me what each step does." Checked on December 22, 2026.
+
+## Start with these
+
+| Tool | What it's for | Get it |
+| --- | --- | --- |
+| T3 Code | The app where you talk to your agent | [t3.codes/download](https://t3.codes/download) |
+| ChatGPT or Claude | The AI itself. A paid plan is about $20 a month | [ChatGPT](https://chatgpt.com/pricing), [Claude](https://claude.com/pricing) |
+| GitHub | Keeps every version of your work | [github.com/signup](https://github.com/signup) |
+| Cloudflare | Puts your website online | [Sign up](https://dash.cloudflare.com/sign-up) |
+
+## Make things
+
+| Tool | What it's for | Get it |
+| --- | --- | --- |
+| ArtCraft | Free design apps your agent can use, for flyers, pictures and slides | [getartcraft.com](https://getartcraft.com) |
+| Excalidraw | A whiteboard. The workshop board is made with it | [excalidraw.com](https://excalidraw.com) |
+
+## Help your agent work faster
+
+An MCP server is a plug: it connects your agent to one more tool.
+
+| Tool | What it's for | Add it |
+| --- | --- | --- |
+| Browse, from the OpenCode team | Lets your agent use your real browser. It can reach every site you're signed in to, so watch what it does | `npx @opencode/browse install` ([guide](https://github.com/anomalyco/browse)) |
+| oc | Reads web pages and documentation as short text, so you use fewer tokens (the AI's reading and writing, which your plan limits) | `npx @only-cli/oc open <link>` ([guide](https://github.com/only-cli/oc)) |
+| Context7 | Gives your agent up-to-date instructions for the software it uses | `npx ctx7 setup` ([guide](https://github.com/upstash/context7)) |
+| DeskDive | Lets your agent use the mouse and keyboard | [Guide](https://github.com/lymvista/DeskDive) |
+| Tailscale | A private link between your phone and your computer | [tailscale.com/download](https://tailscale.com/download) |

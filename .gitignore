@@ -1,0 +1,4 @@
+.canvas-state.json
+board/shots/
+__pycache__/
+board/.canvas-url
