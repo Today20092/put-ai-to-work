@@ -32,11 +32,11 @@ The job decides which one you need. Write a birthday message: chat. Rename 500 p
 
 **Do it:** Think of a boring job you have. Which one fits it?
 
-### 5. Five questions
+### 5. Write down one boring job
 
-You don't learn every tool. You learn how to think. These five questions work for any job.
+Pick one boring job you want AI to do. You don't need the details yet. Later your agent interviews you, and these are the kinds of things it asks.
 
-| Ask yourself | Example: a helper for a Facebook group |
+| It asks | Example: a helper for a Facebook group |
 | --- | --- |
 | 1. What do I want? | A clean Facebook group |
 | 2. What does it need to know? | The group rules |
@@ -44,33 +44,21 @@ You don't learn every tool. You learn how to think. These five questions work fo
 | 4. What must it never do alone? | Remove a post. It asks me. |
 | 5. How will I check? | I read what it found |
 
-### 6. Write down one job
-
-A clear job gets clear work. A **job card** is one page about one job you want AI to do. It answers the five questions.
-
-**Do it:** Pick one boring job. Copy the card, fill it in, and ask someone if anything is missing. Keep it: this is your homework.
-
-```text
-I want:
-It needs to know:
-It needs these tools:
-Ask me before it:
-I'll check by:
-```
+**Do it:** Write down the job. Keep it: this is your homework.
 
 ## Your agent
 
-### 7. Wake up your agent
+### 6. Wake up your agent
 
 Open [T3 Code](https://t3.codes/download), check that your AI is signed in, and start a new thread. Then talk instead of typing: press the microphone, or Ctrl+Shift+D (Cmd+Shift+D on a Mac). The first time, it downloads a small speech model. After that your voice stays on your own computer. In any other app, use Windows key + H, or Dictation on a Mac.
 
 **Do it:** Press the microphone and say this. Read the text, then send it:
 
 ```text
-Salam! Tell me what you can do on my computer.
+Salam! What computer is this, and how much free space is left on it?
 ```
 
-### 8. Which AI is best?
+### 7. Which AI is best?
 
 All three are good, and the best one changes every few months. Each has things it does well. Compare how smart it is, how long a task takes and what the work costs. That cost isn't your bill, but a task that costs more uses up your plan faster. See today's numbers at [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models).
 
@@ -82,7 +70,7 @@ All three are good, and the best one changes every few months. Each has things i
 
 **Do it:** Look at the job you wrote down. What matters most: smart, fast or cheap?
 
-### 9. Get on the same page
+### 8. Get on the same page
 
 Why do people get weak results? The AI starts every new chat empty. It doesn't know you, your idea or what you're thinking. The fastest fix is to let it ask you questions. Go back and forth: “I like this. I don't like that.” Stop when you both mean the same thing. Some people call this **grilling**, and there is a [skill for it](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling): it asks a few questions at a time, suggests an answer for each, looks up facts by itself, and waits for your yes. Then ask it to write the plan in a file. One agent, or many, can work from that file.
 
@@ -94,7 +82,7 @@ Why do people get weak results? The AI starts every new chat empty. It doesn't k
 Interview me about my idea. Ask one question at a time, and suggest an answer. Don't start until I say we're on the same page.
 ```
 
-### 10. Projects and threads
+### 9. Projects and threads
 
 A **project** is a folder for one kind of work. A **thread** is one chat about one thing, and it remembers only that chat. When a chat gets very long, the AI shortens the old part to make room, and details get lost. So keep your plan in a file. A quick question needs no project. Some people make a folder for each kind of work. Others keep one big folder with every project inside.
 
@@ -106,18 +94,32 @@ A **project** is a folder for one kind of work. A **thread** is one chat about o
 
 **Do it:** Make a project called Workshop.
 
-### 11. Look, then make
+### 10. Give it your rules
 
-Start with a job that can't break anything.
+**AGENTS.md** is a file with your rules. Your agent reads it at the start of each new chat in that folder, so you don't repeat yourself. The plan is for one job. The rules are for every job. Claude reads it too, unless the folder also has a file called [CLAUDE.md](https://code.claude.com/docs/en/memory).
 
-**Do it:** Say both, one at a time. Then change one thing: the words, the color or the size.
+**Do it:** Say this, then add one rule of your own:
 
 ```text
-Look at my Downloads folder and tell me what's in it. Don't change anything. Then teach me how you did it.
+Make an AGENTS.md file with my rules: use simple words, and ask me before you delete, send or publish anything.
+```
+
+### 11. Clean up a messy folder
+
+A chat can only tell you how to clean a folder. An agent does it. Look first, then do. The list of moves is your way back.
+
+**Do it:** Say these, one at a time:
+
+```text
+Look at my Downloads folder. Don't change anything. How would you sort it?
 ```
 
 ```text
-Make a folder called workshop on my Desktop. In it, make a nice dinner invitation I can open in my browser.
+Good plan. Move the files. Don't delete anything. Keep a list of every move.
+```
+
+```text
+Use the list and put everything back.
 ```
 
 ### 12. You're in charge
@@ -146,7 +148,17 @@ Let the AI interview you first. Everyone can see your website, so leave out your
 I want a one-page website. Interview me, one question at a time, about who it's for and what it should say. Then write the plan in a file. Don't build it yet.
 ```
 
-### 15. Build it
+### 15. Start from my template
+
+You don't have to start from zero. The template has the setup done: [Astro](https://astro.build) for fast pages, [Cloudflare](https://developers.cloudflare.com/workers/static-assets/) to put it online, help with design, and an AGENTS.md with good rules. The link comes before the workshop.
+
+**Do it:** Say this:
+
+```text
+Start my website from the workshop template. Then tell me what's in it, in simple words.
+```
+
+### 16. Build it
 
 AI has no taste. You do. Tell it: “I like this. I don't like that. Change it.” Then do it again.
 
@@ -155,10 +167,10 @@ AI has no taste. You do. Tell it: “I like this. I don't like that. Change it.�
 **Do it:** Say this, then ask for three changes:
 
 ```text
-The plan is good. Build it in my workshop folder. Make it look good on a phone. Open it when it's done.
+The plan is good. Build it from the template. Make it look good on a phone. Open it when it's done.
 ```
 
-### 16. Learn the right words
+### 17. Learn the right words
 
 Say “orange” and we both see one, with no orange in the room. That's what words do: they put the same picture in both minds. So the right word gets you and the AI on the same page faster. “Make it pop” is *contrast*. “It feels crowded” is *white space*. “What do I read first?” is *hierarchy*. “Things don't line up” is a *grid* problem. The [reframe skill](skills/reframe/SKILL.md) teaches your agent to find the expert words for any subject.
 
@@ -169,14 +181,14 @@ Say “orange” and we both see one, with no orange in the room. That's what wo
 **Do it:** Say this:
 
 ```text
-Look at my website. Teach me three words a designer would use for what I like and don't like. Then use them to improve it.
+Teach me three design words for what I like and don't like about my website. Then use them to improve it.
 ```
 
 ```text
 Teach me the idea behind what you just did, in simple words.
 ```
 
-### 17. Put it online
+### 18. Put it online
 
 Now anyone in the world can open it.
 
@@ -190,9 +202,9 @@ Publish this website on my Cloudflare account at a free address. Ask me before y
 
 ## What's next
 
-### 19. Never lose your work
+### 20. Never lose your work
 
-GitHub keeps every version of your folder, so you can always go back. You don't need it to put your website online. When you want it, make a free account and ask your agent to save your work there.
+Version 2 worked. Version 3 broke. Go back to version 2. GitHub keeps every version of your folder, so you can always do that. You don't need it to put your website online. When you want it, make a free account and ask your agent to save your work there.
 
 **Do it:** Ask your agent:
 
@@ -200,13 +212,17 @@ GitHub keeps every version of your folder, so you can always go back. You don't 
 What is GitHub? Explain it like I'm new.
 ```
 
-### 20. Not only websites
+### 21. Show it real life
 
-AI isn't only for websites. You make something on the screen, and then it's real. Design a flyer and print it: see the [graphic-design skill](skills/graphic-design/SKILL.md). Write a book in your own words, and let AI design the pages. Film a video, and let AI edit it. Map out a project, then build it with your hands.
+Show AI the real world, not only the screen. Take photos of your room and ask for new ways to set it up. Then move the furniture. Take a photo of a broken part and ask what it is. A more advanced step: turn the photos into a 3D model. To get new pictures of your room, use an AI that makes images. AI can also design a flyer you print (see the [graphic-design skill](skills/graphic-design/SKILL.md)), or the pages of a book you wrote.
 
-**Do it:** Name one real thing you want to make.
+**Do it:** Take a photo of one real thing and ask about it:
 
-### 21. Save it as a skill
+```text
+Here are photos of my room. Show me three ways to make it feel bigger. Keep my bed and my desk.
+```
+
+### 22. Save it as a skill
 
 A **skill** is saved instructions your agent uses again. A **workflow** runs by itself, every day or every week. Other people share skills. Read one before you use it, then change it to fit you.
 
@@ -218,21 +234,21 @@ A **skill** is saved instructions your agent uses again. A **workflow** runs by 
 That worked. Save how we did it as a skill, so I can use it again.
 ```
 
-### 22. Pick your path
+### 23. Pick your path
 
 **A. Everyday work:** email, posts, videos, flyers, running a group. No code. **B. Websites:** more pages, your own domain, forms. **C. Software:** apps, accounts and tools that fix a problem you have.
 
 **Do it:** Pick one. Then your homework: do the job on your card. If you came to the workshop and get stuck, you have one free call with us, up to 30 minutes, by February 13, 2027.
 
-### 23. What is technology for?
+### 24. What is technology for?
 
 We cross the world in a day. We talk to family in any country. We send goods and help anywhere. Technology should help us do things in the real world. You don't need to be a developer: show the AI a real problem, in words, photos or video, and work on an answer together. Watch: [the factory school, and the Islamic way of learning](https://youtu.be/dmi04MiVuHU?t=1142), Imam Tom Facchine, Yaqeen Institute.
 
-**“Computer” was a person's job.** Before the machines, “computer” was a person's job: doing math by hand. The machines came and many of those jobs ended. Some of those people [became programmers](https://www.nasa.gov/centers-and-facilities/jpl/when-computers-were-human). The same machines gave us so much more. AI takes the boring part. Your direction stays.
+**“Computer” was a person's job.** Before the machines, “computer” was a person's job: doing math by hand. The machines came and many of those jobs ended. Some of those people [became programmers](https://www.nasa.gov/centers-and-facilities/jpl/when-computers-were-human). A plane is only metal. What matters is what we got: we can visit family across the ocean, and reach Makkah in a day. AI takes the boring part. Your direction stays.
 
 **Do it:** Ask someone: where is technology going? What do we not want it to do?
 
-### 24. A blessing and a trust
+### 25. A blessing and a trust
 
 The people of Saba’ (Sheba, in Yemen) had an easy road to Syria, with towns to rest in along the whole way ([Ibn Kathir on 34:18–19](https://quran.com/34:19/tafsirs/en-tafisr-ibn-kathir)). They didn't value it. They said, “Our Lord, lengthen the distance between our journeys,” and wronged themselves ([Qur’an 34:19](https://quran.com/34/19?translations=20), Saheeh International). Today we can travel, talk and send help across the world. Allah says, “If you are grateful, I will surely increase you” ([Qur’an 14:7](https://quran.com/14/7?translations=20), Saheeh International).
 
