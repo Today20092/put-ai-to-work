@@ -1,0 +1,13 @@
+---
+import Section from "@/components/ui/Section.astro";
+
+// Use an address that's fine for everyone to see.
+const email = "[email]";
+---
+
+<Section id="contact" title="Say salam">
+  <p class="max-w-prose">
+    [How should people reach you?]{" "}
+    <a class="text-primary underline underline-offset-4" href={`mailto:${email}`}>{email}</a>
+  </p>
+</Section>

@@ -1,0 +1,12 @@
+---
+import Container from "@/components/ui/Container.astro";
+import ThemeToggle from "@/components/layout/ThemeToggle.astro";
+import { site } from "@/data/site";
+---
+
+<footer class="border-t py-8">
+  <Container class="flex flex-wrap items-center justify-between gap-4">
+    <p>{site.name}</p>
+    <ThemeToggle />
+  </Container>
+</footer>

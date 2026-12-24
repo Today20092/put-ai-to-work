@@ -1,0 +1,39 @@
+---
+const options = [
+  { value: "system", label: "Auto" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
+---
+
+<div role="group" aria-label="Light or dark" class="inline-flex gap-1 rounded-lg border p-1">
+  {
+    options.map((option) => (
+      <button
+        type="button"
+        data-theme-option={option.value}
+        aria-pressed="false"
+        class="min-h-9 cursor-pointer rounded-md px-3 text-base text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground"
+      >
+        {option.label}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  type Theme = { read(): string; set(choice: string): void };
+  const theme = (window as unknown as { __theme: Theme }).__theme;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-theme-option]");
+  const show = () =>
+    buttons.forEach((button) =>
+      button.setAttribute("aria-pressed", String(button.dataset.themeOption === theme.read())),
+    );
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      theme.set(button.dataset.themeOption!);
+      show();
+    }),
+  );
+  show();
+</script>

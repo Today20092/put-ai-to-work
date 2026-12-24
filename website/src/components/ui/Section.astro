@@ -1,0 +1,17 @@
+---
+// One band of the page: a heading, and its content beside it on a wide screen.
+import Container from "@/components/ui/Container.astro";
+
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-heading`} class="scroll-mt-6 border-t py-16 sm:py-24">
+  <Container class="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-12">
+    <h2 id={`${id}-heading`} class="text-3xl sm:text-4xl">{title}</h2>
+    <div class="min-w-0"><slot /></div>
+  </Container>
+</section>

@@ -1,0 +1,13 @@
+---
+import Container from "@/components/ui/Container.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { site } from "@/data/site";
+---
+
+<Container class="flex flex-col items-start gap-7 py-24 sm:py-36">
+  <h1 class="text-5xl sm:text-7xl">{site.name}</h1>
+  <p class="max-w-[40ch] text-xl text-muted-foreground sm:text-2xl">{site.description}</p>
+  <a class={buttonVariants({ size: "xl" })} href="#contact">
+    [What should people do? Example: Book a visit]
+  </a>
+</Container>

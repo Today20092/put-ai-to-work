@@ -1,0 +1,13 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Container from "@/components/ui/Container.astro";
+import { buttonVariants } from "@/components/ui/button";
+---
+
+<BaseLayout title="Page not found">
+  <Container class="flex flex-col items-start gap-6 py-24">
+    <h1 class="text-5xl">This page isn't here</h1>
+    <p>The link may be old, or it has a small mistake in it.</p>
+    <a class={buttonVariants({ size: "xl" })} href="/">Go to the first page</a>
+  </Container>
+</BaseLayout>

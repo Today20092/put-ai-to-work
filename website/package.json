@@ -1,0 +1,43 @@
+{
+  "name": "my-website",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check && npm run check:colors && npm run check:contrast",
+    "check:colors": "node .agents/skills/web-design-system/scripts/check-raw-colors.mjs --tokens src/styles/global.css,src/components/layout/ThemeBoot.astro src/pages src/layouts src/data src/components/layout src/components/sections",
+    "check:contrast": "node .agents/skills/web-design-system/scripts/check-contrast.mjs src/styles/global.css",
+    "publish-site": "npm run check && astro build && npm run cf -- deploy ./dist",
+    "cf": "npm exec --yes --omit=optional -- cf@1"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/charts": "^1.6.1",
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-table": "^9.3.7",
+    "@ui-sdk/core": "latest",
+    "@ui-sdk/react": "latest",
+    "astro": "^7.5.3",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tanstack/intent": "^0.5.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "~6.0.2"
+  }
+}

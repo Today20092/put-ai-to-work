@@ -1,0 +1,22 @@
+---
+import Section from "@/components/ui/Section.astro";
+
+const items = [
+  { name: "[First thing]", text: "[What it is, in one sentence]" },
+  { name: "[Second thing]", text: "[What it is, in one sentence]" },
+  { name: "[Third thing]", text: "[What it is, in one sentence]" },
+];
+---
+
+<Section id="offer" title="What you'll find here">
+  <dl class="grid gap-8">
+    {
+      items.map((item) => (
+        <div>
+          <dt class="text-2xl font-semibold">{item.name}</dt>
+          <dd class="text-muted-foreground">{item.text}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</Section>

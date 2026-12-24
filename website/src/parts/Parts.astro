@@ -1,0 +1,74 @@
+---
+// Every ready-made part, working. Only in the preview (see astro.config.mjs).
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Popups, QuestionList, TabsExample } from "./Moving";
+import ChartExample from "./ChartExample";
+import FormExample from "./FormExample";
+import TableExample from "./TableExample";
+---
+
+<BaseLayout title="Parts">
+  <Container class="flex flex-col gap-4 py-16">
+    <h1 class="text-5xl">Parts you can use</h1>
+    <p class="max-w-prose text-muted-foreground">
+      Point at one and tell your agent: "Use this on my page." The words and numbers here are only
+      examples. This page isn't part of your website, so nobody else sees it.
+    </p>
+  </Container>
+
+  <Section id="buttons" title="Buttons and labels">
+    <div class="flex flex-wrap items-center gap-3">
+      <Button size="xl">Main button</Button>
+      <Button size="lg" variant="secondary">Second button</Button>
+      <Button size="lg" variant="outline">Outline</Button>
+      <Button size="lg" variant="ghost">Quiet</Button>
+      <Badge>New</Badge>
+      <Badge variant="secondary">Label</Badge>
+    </div>
+  </Section>
+
+  <Section id="cards" title="Card and notice">
+    <div class="grid gap-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>A card</CardTitle>
+          <CardDescription>For one thing that stands on its own, like an event.</CardDescription>
+        </CardHeader>
+        <CardContent>Saturday at 10:00, in the main room.</CardContent>
+      </Card>
+      <Alert>
+        <AlertTitle>A notice</AlertTitle>
+        <AlertDescription>For something everyone must see, like new opening hours.</AlertDescription>
+      </Alert>
+    </div>
+  </Section>
+
+  <Section id="folds" title="Questions and tabs">
+    <div class="grid gap-10">
+      <QuestionList client:visible />
+      <TabsExample client:visible />
+    </div>
+  </Section>
+
+  <Section id="popups" title="Windows and messages">
+    <Popups client:visible />
+  </Section>
+
+  <Section id="form" title="Form">
+    <FormExample client:visible />
+  </Section>
+
+  <Section id="table" title="Table">
+    <TableExample client:visible />
+  </Section>
+
+  <Section id="chart" title="Chart">
+    <ChartExample client:visible />
+  </Section>
+</BaseLayout>

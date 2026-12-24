@@ -1,0 +1,19 @@
+---
+import Section from "@/components/ui/Section.astro";
+
+const questions = [
+  { ask: "[A question people always ask you?]", answer: "[Your answer]" },
+  { ask: "[Another question?]", answer: "[Your answer]" },
+];
+---
+
+<Section id="questions" title="Questions">
+  {
+    questions.map((question) => (
+      <details class="border-b">
+        <summary class="cursor-pointer py-4 font-semibold">{question.ask}</summary>
+        <p class="max-w-prose pb-5 text-muted-foreground">{question.answer}</p>
+      </details>
+    ))
+  }
+</Section>
