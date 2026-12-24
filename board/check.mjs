@@ -1,6 +1,6 @@
 // Presses every button on live-board.excalidraw, on excalidraw.com in view mode, and says which ones don't land. About a minute.
 import { chromium } from "playwright-core"; import fs from "fs";
-const txt = fs.readFileSync(import.meta.dirname + "/live-board.excalidraw", "utf8"), b = await chromium.launch({ channel: "msedge" }), N = 4;
+const txt = fs.readFileSync(import.meta.dirname + "/live-board.excalidraw", "utf8"), b = await chromium.launch(), N = 4;
 const res = await Promise.all([...Array(N).keys()].map(async (w) => {
   const p = await (await b.newContext({ viewport: { width: 1600, height: 900 } })).newPage(); await p.goto("https://excalidraw.com/"); await p.waitForSelector(".excalidraw canvas"); await p.waitForTimeout(2000);
   const dt = await p.evaluateHandle((t) => { const d = new DataTransfer(); d.items.add(new File([t], "b.excalidraw", { type: "application/json" })); return d; }, txt);
