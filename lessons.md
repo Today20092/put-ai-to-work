@@ -28,9 +28,11 @@ AI needs a computer to do real work. The question is which computer.
 
 ### 4. Which one would you use?
 
-The job decides which one you need. Write a birthday message: chat. Rename 500 photos: agent. Check a page every morning: bot.
+The job decides which one you need. Write a birthday message: chat. Type 50 receipts into a spreadsheet: agent. Check a page every morning: bot.
 
 **Do it:** Think of a boring job you have. Which one fits it?
+
+**The idea that lasts:** Tools change. Start with the job, not the tool.
 
 ### 5. Write down one boring job
 
@@ -46,6 +48,8 @@ Pick one boring job you want AI to do. You don't need the details yet. Later you
 
 **Do it:** Write down the job. Keep it: this is your homework.
 
+**The idea that lasts:** A clear job comes before any tool.
+
 ## Your agent
 
 ### 6. Wake up your agent
@@ -58,9 +62,13 @@ Open [T3 Code](https://t3.codes/download), check that your AI is signed in, and 
 Salam! What computer is this, and how much free space is left on it?
 ```
 
-### 7. Which AI is best?
+**The idea that lasts:** Apps change. AI needs a computer to do real work.
 
-All three are good, and the best one changes every few months. Each has things it does well. Compare how smart it is, how long a task takes and what the work costs. That cost isn't your bill, but a task that costs more uses up your plan faster. See today's numbers at [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models).
+### 7. What changes? What doesn't?
+
+Six months from now, the best AI may be a different one, the buttons will move, and today's clever prompt tricks may not matter. Three skills stay useful: knowing what you want, explaining it clearly and checking the work. You get better at them by doing, so pick one AI and start.
+
+**Which AI is best?** All three are good, and the best one changes every few months. Each has things it does well. Compare how smart it is, how long a task takes and what the work costs. That cost isn't your bill, but a task that costs more uses up your plan faster. See today's numbers at [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models).
 
 | December 22, 2026, High setting | Smart (index) | Minutes for a task | Cost of a task |
 | --- | --- | --- | --- |
@@ -68,7 +76,7 @@ All three are good, and the best one changes every few months. Each has things i
 | Gemini 4 Neon | 57 | 14 | $4.39 |
 | GPT-6.3 Astra | 58 | 5 | $2.39 |
 
-**Do it:** Look at the job you wrote down. What matters most: smart, fast or cheap?
+**Do it:** Write down one tool you stopped using, and what you still know how to do without it.
 
 ### 8. Get on the same page
 
@@ -82,6 +90,8 @@ Why do people get weak results? The AI starts every new chat empty. It doesn't k
 Interview me about my idea. Ask one question at a time, and suggest an answer. Don't start until I say we're on the same page.
 ```
 
+**The idea that lasts:** Make sure you both mean the same thing.
+
 ### 9. Projects and threads
 
 A **project** is a folder for one kind of work. A **thread** is one chat about one thing, and it remembers only that chat. When a chat gets very long, the AI shortens the old part to make room, and details get lost. So keep your plan in a file. A quick question needs no project. Some people make a folder for each kind of work. Others keep one big folder with every project inside.
@@ -94,6 +104,8 @@ A **project** is a folder for one kind of work. A **thread** is one chat about o
 
 **Do it:** Make a project called Workshop.
 
+**The idea that lasts:** Apps change. Give each kind of work its own place.
+
 ### 10. Give it your rules
 
 **AGENTS.md** is a file with your rules. Your agent reads it at the start of each new chat in that folder, so you don't repeat yourself. The plan is for one job. The rules are for every job. Claude reads it too, unless the folder also has a file called [CLAUDE.md](https://code.claude.com/docs/en/memory).
@@ -103,6 +115,8 @@ A **project** is a folder for one kind of work. A **thread** is one chat about o
 ```text
 Make an AGENTS.md file with my rules: use simple words, and ask me before you delete, send or publish anything.
 ```
+
+**The idea that lasts:** Write down your rules, so AI can follow them.
 
 ### 11. Clean up a messy folder
 
@@ -121,6 +135,8 @@ Good plan. Move the files. Don't delete anything. Keep a list of every move.
 ```text
 Use the list and put everything back.
 ```
+
+**The idea that lasts:** Look first. Then do. Keep a way back.
 
 ### 12. You're in charge
 
@@ -148,14 +164,18 @@ Let the AI interview you first. Everyone can see your website, so leave out your
 I want a one-page website. Interview me, one question at a time, about who it's for and what it should say. Then write the plan in a file. Don't build it yet.
 ```
 
+**The idea that lasts:** Plan before you build.
+
 ### 15. Start from my template
 
-You don't have to start from zero. The template has the setup done: [Astro](https://astro.build) for fast pages, [Cloudflare](https://developers.cloudflare.com/workers/static-assets/) to put it online, help with design, and an AGENTS.md with good rules. The link comes before the workshop.
+You don't have to start from zero. The template has the setup done: [Astro](https://astro.build) for fast pages, [Cloudflare](https://developers.cloudflare.com/workers/static-assets/) to put it online, ready-made parts from [shadcn/ui](https://ui.shadcn.com) and [UI SDK](https://ui-sdk.dev), [TanStack](https://tanstack.com) for forms, tables and charts, an AGENTS.md with good rules, and skills that plan, design and publish. You get a new folder called my-website. Open it as its own project, so your agent finds the rules and the skills.
+
+**The same bakery, twice.** Ask the same AI for the same bakery website, two times. First say only “Make me a bakery website.” Then give it your plan and the template. Open both on your phone, send yourself both links, and ask your agent if Google can read each page. When you only ask, AI picks everything for you. When you bring a plan and good tools, you pick the important things. A tool's name isn't magic. It's a short way to ask for years of other people's work.
 
 **Do it:** Say this:
 
 ```text
-Start my website from the workshop template. Then tell me what's in it, in simple words.
+Start my website from go.ourjamaah.org/ai-website. Then tell me what's in it, in simple words.
 ```
 
 ### 16. Build it
@@ -170,9 +190,11 @@ AI has no taste. You do. Tell it: “I like this. I don't like that. Change it.�
 The plan is good. Build it from the template. Make it look good on a phone. Open it when it's done.
 ```
 
+**The idea that lasts:** AI makes it. You decide if it's good.
+
 ### 17. Learn the right words
 
-Say “orange” and we both see one, with no orange in the room. That's what words do: they put the same picture in both minds. So the right word gets you and the AI on the same page faster. “Make it pop” is *contrast*. “It feels crowded” is *white space*. “What do I read first?” is *hierarchy*. “Things don't line up” is a *grid* problem. The [reframe skill](skills/reframe/SKILL.md) teaches your agent to find the expert words for any subject.
+Say “orange” and we both see one, with no orange in the room. That's what words do: they put the same picture in both minds. So the right word gets you and the AI on the same page faster. “Make it pop” is *contrast*. “It feels crowded” is *white space*. “What do I read first?” is *hierarchy*. “Things don't line up” is a *grid* problem. The [reframe skill](skills/reframe/SKILL.md) teaches your agent to find the expert words for any subject. This isn't “prompt engineering”. There are no magic words that make AI work. A tool's name isn't magic. It's a short way to ask for years of other people's work. You're learning to see what's wrong and say it, and that helps with people too.
 
 **One word, one picture.** Two people can talk about an orange with no orange in the room, because the word means the same thing to both.
 
@@ -188,6 +210,8 @@ Teach me three design words for what I like and don't like about my website. The
 Teach me the idea behind what you just did, in simple words.
 ```
 
+**The idea that lasts:** Know the idea, then name it.
+
 ### 18. Put it online
 
 Now anyone in the world can open it.
@@ -200,19 +224,11 @@ Now anyone in the world can open it.
 Publish this website on my Cloudflare account at a free address. Ask me before you publish. Then give me the link.
 ```
 
+**The idea that lasts:** Check it yourself before the world sees it.
+
 ## What's next
 
-### 20. Never lose your work
-
-Version 2 worked. Version 3 broke. Go back to version 2. GitHub keeps every version of your folder, so you can always do that. You don't need it to put your website online. When you want it, make a free account and ask your agent to save your work there.
-
-**Do it:** Ask your agent:
-
-```text
-What is GitHub? Explain it like I'm new.
-```
-
-### 21. Show it real life
+### 20. Show it real life
 
 Show AI the real world, not only the screen. Take photos of your room and ask for new ways to set it up. Then move the furniture. Take a photo of a broken part and ask what it is. A more advanced step: turn the photos into a 3D model. To get new pictures of your room, use an AI that makes images. AI can also design a flyer you print (see the [graphic-design skill](skills/graphic-design/SKILL.md)), or the pages of a book you wrote.
 
@@ -222,7 +238,7 @@ Show AI the real world, not only the screen. Take photos of your room and ask fo
 Here are photos of my room. Show me three ways to make it feel bigger. Keep my bed and my desk.
 ```
 
-### 22. Save it as a skill
+### 21. Save it as a skill
 
 A **skill** is saved instructions your agent uses again. A **workflow** runs by itself, every day or every week. Other people share skills. Read one before you use it, then change it to fit you.
 
@@ -234,11 +250,19 @@ A **skill** is saved instructions your agent uses again. A **workflow** runs by 
 That worked. Save how we did it as a skill, so I can use it again.
 ```
 
-### 23. Pick your path
+**The idea that lasts:** When something works, write down how.
+
+### 22. Pick your path
 
 **A. Everyday work:** email, posts, videos, flyers, running a group. No code. **B. Websites:** more pages, your own domain, forms. **C. Software:** apps, accounts and tools that fix a problem you have.
 
 **Do it:** Pick one. Then your homework: do the job on your card. If you came to the workshop and get stuck, you have one free call with us, up to 30 minutes, by February 13, 2027.
+
+### 23. Where is AI going?
+
+Nobody knows for sure, but here is our best guess. You'll type less and talk more. AI will do more by itself, even while you sleep. It will be in more things than a screen. So decide now what stays with us: what is right and wrong, time with family, and the final yes.
+
+**Do it:** Ask someone: what should we never hand over to AI?
 
 ### 24. What is technology for?
 
@@ -246,7 +270,9 @@ We cross the world in a day. We talk to family in any country. We send goods and
 
 **“Computer” was a person's job.** Before the machines, “computer” was a person's job: doing math by hand. The machines came and many of those jobs ended. Some of those people [became programmers](https://www.nasa.gov/centers-and-facilities/jpl/when-computers-were-human). A plane is only metal. What matters is what we got: we can visit family across the ocean, and reach Makkah in a day. AI takes the boring part. Your direction stays.
 
-**Do it:** Ask someone: where is technology going? What do we not want it to do?
+**Do it:** Name one real problem near you. Ask someone how technology could help with it.
+
+**The idea that lasts:** Ask what it's good for, not only what it can do.
 
 ### 25. A blessing and a trust
 
@@ -255,3 +281,15 @@ The people of Saba’ (Sheba, in Yemen) had an easy road to Syria, with towns to
 We see these tools as a trust. One way to be thankful is to use them to help. Start at home: the Prophet ﷺ said, “And start giving first to your dependents” ([Sahih al-Bukhari 1426](https://sunnah.com/bukhari:1426)). Then your community. Then Muslims who don't have the access we have, and all people.
 
 **Do it:** Name one person you'll help first, and what you'll do.
+
+## At home
+
+### Never lose your work
+
+Version 2 worked. Version 3 broke. Go back to version 2. GitHub keeps every version of your folder, so you can always do that. You don't need it to put your website online. When you want it, make a free account and ask your agent to save your work there.
+
+**Do it:** Ask your agent:
+
+```text
+What is GitHub? Explain it like I'm new.
+```

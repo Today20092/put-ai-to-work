@@ -1,0 +1,526 @@
+[
+ {
+  "id": "story",
+  "n": 1,
+  "part": "Think",
+  "at": "10:00",
+  "min": 3,
+  "kind": "show",
+  "title": "I filmed. AI did the rest.",
+  "col": [
+   "#ece4f7",
+   "#6f47a6"
+  ],
+  "more": [],
+  "show": "30 seconds of the video, then walk the four boxes",
+  "they": "Guess what you did by hand",
+  "ask": "What did I do by hand?",
+  "last": ""
+ },
+ {
+  "id": "made",
+  "n": 2,
+  "part": "Think",
+  "at": "10:03",
+  "min": 3,
+  "kind": "show",
+  "title": "I made these by talking",
+  "col": [
+   "#ece4f7",
+   "#6f47a6"
+  ],
+  "more": [],
+  "show": "The pamphlet, then the podcast tool",
+  "they": "Guess which one took no code",
+  "ask": "Which one would help you?",
+  "last": ""
+ },
+ {
+  "id": "which",
+  "n": 3,
+  "part": "Think",
+  "at": "10:06",
+  "min": 8,
+  "kind": "explain",
+  "title": "Chat, agent or bot?",
+  "col": [
+   "#ece4f7",
+   "#6f47a6"
+  ],
+  "more": [],
+  "show": "The same request in chat and in an agent",
+  "they": "Name one they've used",
+  "ask": "Which one have you used?",
+  "last": ""
+ },
+ {
+  "id": "sort",
+  "n": 4,
+  "part": "Think",
+  "at": "10:14",
+  "min": 5,
+  "kind": "do",
+  "title": "Which one would you use?",
+  "col": [
+   "#ece4f7",
+   "#6f47a6"
+  ],
+  "more": [],
+  "show": "Drag the first job",
+  "they": "Drag the rest, then add their own",
+  "ask": "Why did you put it there?",
+  "last": "Tools change. Start with the job, not the tool."
+ },
+ {
+  "id": "job",
+  "n": 5,
+  "part": "Think",
+  "at": "10:19",
+  "min": 8,
+  "kind": "do",
+  "title": "Write down one boring job",
+  "col": [
+   "#ece4f7",
+   "#6f47a6"
+  ],
+  "more": [],
+  "show": "Your own boring job: checking a Facebook group",
+  "they": "Write one boring job. Tell a neighbor.",
+  "ask": "Who does this job every week?",
+  "last": "A clear job comes before any tool."
+ },
+ {
+  "id": "wake",
+  "n": 6,
+  "part": "Your agent",
+  "at": "10:27",
+  "min": 15,
+  "kind": "do",
+  "title": "Wake up your agent",
+  "col": [
+   "#e3edf8",
+   "#2b66a8"
+  ],
+  "more": [],
+  "show": "One demo: press the microphone, talk, read, send",
+  "they": "Ask about their own computer. Helpers walk.",
+  "ask": "Could a chat know that?",
+  "last": "Apps change. AI needs a computer to do real work."
+ },
+ {
+  "id": "models",
+  "n": 7,
+  "part": "Your agent",
+  "at": "10:42",
+  "min": 6,
+  "kind": "explain",
+  "title": "What changes? What doesn't?",
+  "col": [
+   "#e3edf8",
+   "#2b66a8"
+  ],
+  "more": [
+   [
+    "compare",
+    "Which AI is best?"
+   ]
+  ],
+  "show": "The two lists, then the AI comparison for a minute",
+  "they": "Name a tool they stopped using, and what they still do",
+  "ask": "Which tool did you stop using?",
+  "last": ""
+ },
+ {
+  "id": "page",
+  "n": 8,
+  "part": "Your agent",
+  "at": "10:48",
+  "min": 10,
+  "kind": "do",
+  "title": "Get on the same page",
+  "col": [
+   "#e3edf8",
+   "#2b66a8"
+  ],
+  "more": [
+   [
+    "fresh",
+    "A new chat knows nothing"
+   ]
+  ],
+  "show": "Two rounds of being interviewed about a real idea",
+  "they": "Get interviewed about the job they wrote. Say “I like this, I don't like that.”",
+  "ask": "What did it ask you?",
+  "last": "Make sure you both mean the same thing."
+ },
+ {
+  "id": "project",
+  "n": 9,
+  "part": "Your agent",
+  "at": "10:58",
+  "min": 3,
+  "kind": "explain",
+  "title": "Projects and threads",
+  "col": [
+   "#e3edf8",
+   "#2b66a8"
+  ],
+  "more": [
+   [
+    "t3",
+    "This is T3 Code"
+   ],
+   [
+    "folder",
+    "A project is a folder"
+   ],
+   [
+    "thread",
+    "A thread is one chat"
+   ]
+  ],
+  "show": "Your flyers project, then your one big folder",
+  "they": "Make a project called Workshop",
+  "ask": "What's your first folder?",
+  "last": "Apps change. Give each kind of work its own place."
+ },
+ {
+  "id": "rules",
+  "n": 10,
+  "part": "Your agent",
+  "at": "11:01",
+  "min": 4,
+  "kind": "explain",
+  "title": "Give it your rules",
+  "col": [
+   "#e3edf8",
+   "#2b66a8"
+  ],
+  "more": [],
+  "show": "Your own AGENTS.md",
+  "they": "Make one with two rules",
+  "ask": "What rule would you give it?",
+  "last": "Write down your rules, so AI can follow them."
+ },
+ {
+  "id": "look",
+  "n": 11,
+  "part": "Your agent",
+  "at": "11:05",
+  "min": 12,
+  "kind": "do",
+  "title": "Clean up a messy folder",
+  "col": [
+   "#e3edf8",
+   "#2b66a8"
+  ],
+  "more": [],
+  "show": "Your own Downloads folder",
+  "they": "Look, sort, then put it all back",
+  "ask": "What did it find?",
+  "last": "Look first. Then do. Keep a way back."
+ },
+ {
+  "id": "wrong",
+  "n": 12,
+  "part": "Your agent",
+  "at": "11:17",
+  "min": 4,
+  "kind": "explain",
+  "title": "You're in charge",
+  "col": [
+   "#e3edf8",
+   "#2b66a8"
+  ],
+  "more": [],
+  "show": "Press stop. Then say “go back”.",
+  "they": "Name one thing it must never do alone",
+  "ask": "What should it never do alone?",
+  "last": ""
+ },
+ {
+  "id": "web",
+  "n": 13,
+  "part": "Your website",
+  "at": "11:21",
+  "min": 6,
+  "kind": "explain",
+  "title": "How a website reaches you",
+  "col": [
+   "#dcefec",
+   "#0f6b65"
+  ],
+  "more": [],
+  "show": "A folder, then the same page online",
+  "they": "Explain it to a neighbor",
+  "ask": "Who can explain it back?",
+  "last": ""
+ },
+ {
+  "id": "plan",
+  "n": 14,
+  "part": "Your website",
+  "at": "11:27",
+  "min": 8,
+  "kind": "do",
+  "title": "Plan your website",
+  "col": [
+   "#dcefec",
+   "#0f6b65"
+  ],
+  "more": [],
+  "show": "The five questions request",
+  "they": "Answer, then read the plan",
+  "ask": "Is this what you meant?",
+  "last": "Plan before you build."
+ },
+ {
+  "id": "kit",
+  "n": 15,
+  "part": "Your website",
+  "at": "11:35",
+  "min": 5,
+  "kind": "show",
+  "title": "Start from my template",
+  "col": [
+   "#dcefec",
+   "#0f6b65"
+  ],
+  "more": [
+   [
+    "bakery",
+    "The same bakery, twice"
+   ]
+  ],
+  "show": "The template, already open. Then the two bakery pages, side by side",
+  "they": "Say which bakery page they trust, then start from the template",
+  "ask": "What would you add to it?",
+  "last": ""
+ },
+ {
+  "id": "build",
+  "n": 16,
+  "part": "Your website",
+  "at": "11:40",
+  "min": 26,
+  "kind": "do",
+  "title": "Build it",
+  "col": [
+   "#dcefec",
+   "#0f6b65"
+  ],
+  "more": [
+   [
+    "value",
+    "You are the valuable part"
+   ]
+  ],
+  "show": "Nothing. Walk the room.",
+  "they": "Build, then refine three times",
+  "ask": "What would you change first?",
+  "last": "AI makes it. You decide if it's good."
+ },
+ {
+  "id": "words",
+  "n": 17,
+  "part": "Your website",
+  "at": "12:06",
+  "min": 6,
+  "kind": "do",
+  "title": "Learn the right words",
+  "col": [
+   "#dcefec",
+   "#0f6b65"
+  ],
+  "more": [
+   [
+    "orange",
+    "One word, one picture"
+   ],
+   [
+    "hands",
+    "AI is the hands, you're the mind"
+   ]
+  ],
+  "show": "Your flyer, before and after the designer's words",
+  "they": "Learn three words. Use one.",
+  "ask": "What new word did you learn?",
+  "last": "Know the idea, then name it."
+ },
+ {
+  "id": "online",
+  "n": 18,
+  "part": "Your website",
+  "at": "12:12",
+  "min": 28,
+  "kind": "do",
+  "title": "Put it online",
+  "col": [
+   "#dcefec",
+   "#0f6b65"
+  ],
+  "more": [
+   [
+    "static",
+    "Two kinds of website"
+   ]
+  ],
+  "show": "Publish, open on a phone",
+  "they": "Put the link on the wall",
+  "ask": "Who will you send it to?",
+  "last": "Check it yourself before the world sees it."
+ },
+ {
+  "id": "dhuhr",
+  "n": 19,
+  "part": "Your website",
+  "at": "12:40",
+  "min": 20,
+  "kind": "break",
+  "title": "Dhuhr and snacks",
+  "col": [
+   "#f1ece3",
+   "#6b5733"
+  ],
+  "more": [],
+  "show": "Set up the demos",
+  "they": "",
+  "ask": "",
+  "last": ""
+ },
+ {
+  "id": "jobs",
+  "n": 20,
+  "part": "What's next",
+  "at": "1:00",
+  "min": 3,
+  "kind": "show",
+  "title": "Show it real life",
+  "col": [
+   "#fdeadb",
+   "#a8480f"
+  ],
+  "more": [],
+  "show": "A photo of a room, then the new ideas",
+  "they": "Name one thing they'd take a photo of",
+  "ask": "What would you show it?",
+  "last": ""
+ },
+ {
+  "id": "skill",
+  "n": 21,
+  "part": "What's next",
+  "at": "1:03",
+  "min": 4,
+  "kind": "do",
+  "title": "Save it as a skill",
+  "col": [
+   "#fdeadb",
+   "#a8480f"
+  ],
+  "more": [
+   [
+    "bot",
+    "A workflow runs by itself"
+   ]
+  ],
+  "show": "Your flyer skill",
+  "they": "Save today's job as a skill",
+  "ask": "What do you explain a lot?",
+  "last": "When something works, write down how."
+ },
+ {
+  "id": "path",
+  "n": 22,
+  "part": "What's next",
+  "at": "1:07",
+  "min": 2,
+  "kind": "explain",
+  "title": "Pick your path",
+  "col": [
+   "#fdeadb",
+   "#a8480f"
+  ],
+  "more": [],
+  "show": "The three courses",
+  "they": "Raise a hand for A, B or C. Take the card home.",
+  "ask": "A, B or C?",
+  "last": ""
+ },
+ {
+  "id": "heading",
+  "n": 23,
+  "part": "What's next",
+  "at": "1:09",
+  "min": 4,
+  "kind": "explain",
+  "title": "Where is AI going?",
+  "col": [
+   "#fdeadb",
+   "#a8480f"
+  ],
+  "more": [],
+  "show": "Three guesses, then what we keep",
+  "they": "Name one thing we should never hand over",
+  "ask": "What should we never hand over?",
+  "last": ""
+ },
+ {
+  "id": "future",
+  "n": 24,
+  "part": "What's next",
+  "at": "1:13",
+  "min": 4,
+  "kind": "do",
+  "title": "What is technology for?",
+  "col": [
+   "#fdeadb",
+   "#a8480f"
+  ],
+  "more": [
+   [
+    "computers",
+    "“Computer” was a person's job"
+   ]
+  ],
+  "show": "Planes, calls, shipping. Then listen.",
+  "they": "Talk about it together",
+  "ask": "Which one are you grateful for?",
+  "last": "Ask what it's good for, not only what it can do."
+ },
+ {
+  "id": "trust",
+  "n": 25,
+  "part": "What's next",
+  "at": "1:17",
+  "min": 5,
+  "kind": "explain",
+  "title": "A blessing and a trust",
+  "col": [
+   "#fbe3ee",
+   "#a02a60"
+  ],
+  "more": [],
+  "show": "The story of Saba', then why you started this",
+  "they": "Name one person they'll help first",
+  "ask": "Who will you help first?",
+  "last": ""
+ },
+ {
+  "id": "questions",
+  "at": "1:22",
+  "min": 8,
+  "kind": "do",
+  "n": 0,
+  "part": "",
+  "title": "Your questions",
+  "col": [
+   "#fbe3ee",
+   "#a02a60"
+  ],
+  "more": [],
+  "show": "The question wall",
+  "they": "Ask anything",
+  "ask": "Don't know? Ask the agent together."
+ }
+]

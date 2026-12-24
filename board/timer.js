@@ -1,5 +1,5 @@
 // The workshop timer. Runs on its own (timer.html) or on top of excalidraw.com (the bookmark in timer.html).
-// board.py puts the plan in STOPS: [{id,min,kind,title,col:[pale,ink],more:[[id,title]],show,they,ask}].
+// board.py puts the plan in STOPS: [{id,min,kind,title,col:[pale,ink],more:[[id,title]],show,they,ask,last}].
 (() => {
   if (window.__workshop) return window.__workshop.notes();
   const STOPS = __STOPS__;
@@ -144,7 +144,7 @@
 
     const foot = add(box, "div", "foot"); P.warn = add(foot, "p", "warn"); P.warn.setAttribute("role", "status"); const dl = add(foot, "dl");
     const row = (h, cls) => { const d = add(dl, "div", cls); add(d, "dt", "", h); return [d, add(d, "dd")]; };
-    P.ask = row("Ask the room", "ask"); P.show = row("You show"); P.they = row("They do"); P.more = row("Side trips. Press ↓ to open one, ↑ to go back");
+    P.ask = row("Ask the room", "ask"); P.show = row("You show"); P.they = row("They do"); P.last = row("End with"); P.more = row("Side trips. Press ↓ to open one, ↑ to go back");
     // Starting over can't be undone, so it asks once.
     const again = button(doc, "Start over", () => { if (again.textContent === "Start over") { again.textContent = "Clear all times?"; win.setTimeout(() => (again.textContent = "Start over"), 4000); } else { st = fresh(); free = false; save(); jump(); draw(); again.textContent = "Start over"; } }, "again");
     foot.append(again); root.append(box); host.append(root);
@@ -190,7 +190,7 @@
       }
       if (shown === st.i + "," + st.m) return; shown = st.i + "," + st.m;
       P.title.textContent = s.title; P.back.disabled = !st.i; P.fwd.disabled = st.i === STOPS.length - 1; foot.scrollTop = 0;
-      for (const k of ["ask", "show", "they"]) { P[k][1].textContent = s[k] || ""; P[k][0].hidden = !s[k]; }
+      for (const k of ["ask", "show", "they", "last"]) { P[k][1].textContent = s[k] || ""; P[k][0].hidden = !s[k]; }
       P.more[1].replaceChildren(...s.more.map(([, name], i) => make(doc, i === st.m ? "b" : "div", "", name))); P.more[0].hidden = !s.more.length;
     };
     views.add(view); view(); return () => views.delete(view);

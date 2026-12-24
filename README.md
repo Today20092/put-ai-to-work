@@ -4,6 +4,8 @@ Everything from the workshop: the lessons, the board, the skills and the tools. 
 
 **Give AI a computer, tell it what you want, and check its work.**
 
+It's for beginners: people who only use AI in the browser, or don't use it yet. You learn how to think about AI, and you practice each idea right away. The apps will change. The ideas last.
+
 ## Start here
 
 1. [Set up your laptop](https://events.ourjamaah.org/setup/). It takes about 15 minutes.
@@ -11,6 +13,14 @@ Everything from the workshop: the lessons, the board, the skills and the tools. 
 3. Look at the board: download [live-board.excalidraw](board/live-board.excalidraw) and open it at [excalidraw.com](https://excalidraw.com).
 
 Date, place and sign-up: [events.ourjamaah.org](https://events.ourjamaah.org).
+
+## Website template
+
+[`website/`](website/README.md) is a one-page website, ready to change and put online for free. It comes with ready-made parts (shadcn/ui on UI SDK), TanStack for forms, tables and charts, rules for your agent, and skills that plan, design and publish. Say this:
+
+```text
+Start my website from go.ourjamaah.org/ai-website. Then tell me what's in it, in simple words.
+```
 
 ## Skills
 
