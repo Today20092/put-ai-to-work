@@ -3,7 +3,7 @@
     uv run --with segno --with zxing-cpp --with pillow python worksheet/build.py
 
 The stops and times come from board/plan.json, so run board/board.py first after a change to the plan.
-Needs Microsoft Edge, pdftoppm and the brand repo at ../brand. It scans both QR codes from the finished PDF.
+Needs Playwright's Chromium (npx playwright install chromium-headless-shell), pdftoppm and the brand repo at ../brand. It scans both QR codes from the finished PDF.
 """
 
 import base64
@@ -21,7 +21,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BRAND = ROOT.parent / "brand"
-EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+CHROMIUM = max(Path.home().glob("AppData/Local/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell.exe"))
 PDF = HERE / "put-ai-to-work-worksheet.pdf"
 NAVY, GREY, LINE, ROSE, GOLD = "#1f3461", "#4d576b", "#8a93a5", "#a02a60", "#7a5b0b"
 LINKS = {"lessons": "go.ourjamaah.org/ai-lessons", "board": "go.ourjamaah.org/ai-board"}
@@ -253,7 +253,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
     )
     subprocess.run(
         [
-            EDGE,
+            CHROMIUM,
             "--headless",
             "--disable-gpu",
             f"--user-data-dir={tmp}/p",

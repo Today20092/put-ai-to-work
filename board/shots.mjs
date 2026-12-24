@@ -2,7 +2,7 @@
 import { chromium } from "playwright-core"; import fs from "fs";
 const D=import.meta.dirname+"/", only=process.argv.slice(2); const txt=fs.readFileSync(D+"live-board.excalidraw","utf8");
 const ids=JSON.parse(txt).elements.filter(e=>e.type==="frame").map(e=>e.id).filter(i=>!only.length||only.includes(i));
-const b=await chromium.launch({channel:"msedge"}); const N=3;
+const b=await chromium.launch(); const N=3;
 await Promise.all([...Array(N).keys()].map(async w=>{const p=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();
 await p.goto("https://excalidraw.com/"); await p.waitForSelector(".excalidraw canvas"); await p.waitForTimeout(2000);
 const dt=await p.evaluateHandle(t=>{const d=new DataTransfer();d.items.add(new File([t],"b.excalidraw",{type:"application/json"}));return d},txt);
